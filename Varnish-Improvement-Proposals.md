@@ -1,0 +1,29 @@
+A VIP is a document for hashing out the details of non-trivial ideas for improving Varnish.
+
+The VIP procedure starts with a discussions on varnish-dev@.
+
+As that discussions gels out, phk@ will decide if a a VIP page should be created to document, mock-up and record what the improvement will be, and how it will be implemented etc.
+
+# Open VIPs
+
+[[VIP1: PRIV_* visibility and lifetime control]]
+
+[[VIP2: VCL typed functions]]
+
+[[VIP3: VCL implemented VMODS]]
+
+# Closed VIPs
+
+# VIP page structure
+
+Individual VIP pages should follow this overall template:
+
+"Synopsis" - One paragraph summing the proposal up
+
+"Depends on" - (optional) other VIPs which must be completed before this is possible/makes sense
+
+"Why?" - Explain why we need this, what is it we cannot do without it.
+
+"How?" - Outline how this VIP can be implemented
+
+(more to come as experience is gained)
