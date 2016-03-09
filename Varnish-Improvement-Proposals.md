@@ -12,6 +12,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP3: VCL implemented VMODS]]
 
+[[VIP4: Restrict VMOD function call sites]]
+
 # Closed VIPs
 
 # VIP page structure
