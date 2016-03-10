@@ -23,6 +23,8 @@ $Restrict context backend
 
 By having a generic `$Restrict` token, we may later find other uses that could be ignored (with a warning) on older Varnish releases once implemented and extended.
 
+The general syntax could be `$Restrict <type> <args...>`
+
 Another example:
 
 ```
@@ -34,6 +36,6 @@ $Function VOID mtstatus(REAL delta)
 $Restrict routine synth
 
 # This function gets the HTML contents from a file, it might be worth caching 
-$Function VOID html(file = "/usr/share/vmod-mtstatus/page.html")
+$Function VOID html(STRING file = "/usr/share/vmod-mtstatus/page.html")
 $Restrict routine synth vcl_backend_error
 ```
