@@ -14,6 +14,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP4: Restrict VMOD function call sites]]
 
+[[VIP5: Remote test-run reporting facility]]
+
 # Closed VIPs
 
 # VIP page structure
