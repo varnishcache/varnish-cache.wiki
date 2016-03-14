@@ -12,18 +12,18 @@ If a VMOD function calls a VRT function that has a special requirement, the VMOD
 
 # How?
 
-A new `$Restrict` token followed by the type of restriction and its parameters.
+A new `$Restrict` token followed by a list of blank-separated restrictions. There's already such a mechanism in `generate.py` and general consensus leans towards reusing the same parameters:
+
+* `client` (all client subroutines)
+* `backend` (all backend subroutines)
+* `<subroutine>` (a specific subroutine)
 
 Example:
 
 ```
-$Function VOID restricted(...)
-$Restrict context backend
+$Function VOID needs_a_bereq(...)
+$Restrict backend pipe
 ```
-
-By having a generic `$Restrict` token, we may later find other uses that could be ignored (with a warning) on older Varnish releases once implemented and extended.
-
-The general syntax could be `$Restrict <type> <args...>`
 
 Another example:
 
@@ -33,9 +33,9 @@ $Event event_function
 
 # Both functions use VRT_synth_page
 $Function VOID mtstatus(REAL delta)
-$Restrict routine synth
+$Restrict synth
 
 # This function gets the HTML contents from a file, it might be worth caching 
 $Function VOID html(STRING file = "/usr/share/vmod-mtstatus/page.html")
-$Restrict routine synth vcl_backend_error
+$Restrict synth backend_error
 ```
