@@ -18,6 +18,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP6: What does pipe mean in Varnish5?]]
 
+[[VIP7: Least connection director]]
+
 # Closed VIPs
 
 # VIP page structure
