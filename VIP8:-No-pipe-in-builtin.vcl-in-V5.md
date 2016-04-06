@@ -29,6 +29,6 @@ Here is my suggestion:
         }
  
 
-# Comments
+# Discussion
 
 - @fgsch: For CORS, you need the OPTIONS method for preflight requests.
