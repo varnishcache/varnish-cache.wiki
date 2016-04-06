@@ -28,3 +28,7 @@ Here is my suggestion:
             return (hash);
         }
  
+
+# Comments
+
+- @fgsch: For CORS, you need the OPTIONS method for preflight requests.
