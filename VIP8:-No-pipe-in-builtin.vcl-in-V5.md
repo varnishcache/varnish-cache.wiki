@@ -32,3 +32,5 @@ Here is my suggestion:
 # Discussion
 
 - @fgsch: For CORS, you need the OPTIONS method for preflight requests.
+
+- @phk: So you want to pass OPTIONS also ?
