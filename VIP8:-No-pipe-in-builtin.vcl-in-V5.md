@@ -34,3 +34,6 @@ Here is my suggestion:
 - @fgsch: For CORS, you need the OPTIONS method for preflight requests.
 
 - @phk: So you want to pass OPTIONS also ?
+
+- @fgsch: I don't know how common this is tbh. Perhaps it's just a matter of documenting it?
+OTOH, PROPFIND and other more obscure methods will be allowed so I'm more inclined to allow this by default. Is the not allowed list meant to catch up all the methods that would otherwise require pipe'ing?
