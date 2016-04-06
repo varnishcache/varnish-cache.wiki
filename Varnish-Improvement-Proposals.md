@@ -20,6 +20,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP7: Least connection director]]
 
+[[VIP8: No pipe in builtin.vcl in V5]]
+
 # Closed VIPs
 
 # VIP page structure
