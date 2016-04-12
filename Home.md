@@ -1,6 +1,6 @@
 # Varnish-Cache wiki
 
-* [FAQ](FAQ from IRC)
+* [FAQ](FAQ)
 * [Varnish Improvement Proposals (VIPs)](Varnish-Improvement-Proposals)
 
 ## Development and/or releases
