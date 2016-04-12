@@ -18,5 +18,7 @@ Officially we're aiming for 5.0 on September 15th 2016.
 
 There are no plans to add native SSL/TLS in Varnish. Use a terminating proxy (like Hitch or HAProxy) and hand the traffic back to Varnish using the PROXY protocol.
 
+### Get help
 
+Try the IRC channel or the [email lists](https://www.varnish-cache.org/lists/mailman/listinfo).
 
