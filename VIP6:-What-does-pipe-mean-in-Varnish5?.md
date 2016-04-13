@@ -58,6 +58,19 @@ If piping is attempted at an illegal time, we fail the session with appropriate 
 
 We add a backend property ".proxy_header" which can be set to '1' or '2' and all connections to that backend gets a PROXY protocol header, and cannot be reused.
 
+# Discussion
 
+dridi: After pondering this for quite a while and after a discussion on HTTP upgrades related to [[VIP8: No pipe in builtin.vcl in V5]] I have come to the conclusion that pipe is taken from the wrong end. I also see two pipe concerns that should be treated separately:
 
+* once piped, a session never runs through the VCL state engine
+* piped sessions bypass stevedores
 
+For the stevedore issue, it could be solved by having a custom storage similar to the predefined `Transient`, with a name that implies the lack of actual storage like `Direct`, `None` or `Bypass`. One of the reasons to use pipe is sometimes the delivery of really large otherwise passed objects. It is now possible to free storage as soon as it has been consumed but that doesn't solve the problem if the client is orders of magnitude slower than the backend. It would be nice to allow passed transactions to bypass stevedores.
+
+There could even be a parameter to control the maximum size before automatically bypassing the storage.
+
+Another reason to bypass stevedores could be Server-Sent Events, where a backend responds with an _infinite_ stream.
+
+The reason why piped content no longer goes through VCL states is because we use it when we switch protocols. So if we want to let websocket traffic pass through Varnish, that's the only option. But ultimately it's the backend that announces the protocol switch, so getting a transition from `vcl_recv` to `vcl_pipe` makes little sense. And since VMODs can implement their own transport, that would make them responsible for dealing with protocol upgrades.
+
+I would consider a filesystem backend bogus if it returned `101` responses. And I would consider a VCL forging such a response stupid. In both cases that would not be Varnish's problem. If you client is using HTTP/2 and your backend advertises a protocol upgrade, a `502` response should be enough. But nevertheless the `pipe` transition should belong to the `vcl_deliver`, possibly with a built-in rule that does it for `101` responses.
