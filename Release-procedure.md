@@ -40,17 +40,25 @@ you'll need to approve the post here:  https://www.varnish-cache.org/lists/mailm
 
 We currently make official packages for 64bit EL6 and EL7, as well as a set of Ubuntu and Debian releases.
 
-This is done from an assorted set of jenkins jobs, which uses mock (for el6/el7) and sbuild + chroots for the ubuntu/debian builds.
+The packaging scripts and shell scripts to do the builds are all in https://github.com/varnishcache/pkg-varnish-cache/ . Builds are done using mock on el6/el7 and under sbuild for Ubuntu/Debian builds. Release builds are normally built using a few jobs on VS' Jenkins server: https://jenkins.varnish-cache.org/
 
-* Make sure that the artifact file names are correct on el6/el7 jobs.
- https://jenkins.varnish-software.com/view/VC-4.1/job/varnish-4.1-rpm-el6/
- https://jenkins.varnish-software.com/view/VC-4.1/job/varnish-4.1-rpm-el7/
-* Run the varnish-4.1-rpm-deploy job. This will collect artifacts from el6/el7 jobs, sign them and upload them to the repository.
- https://jenkins.varnish-software.com/view/VC-4.1/job/varnish-4.1-rpm-deploy/
-* Most likely you need to rebuild the Debian/Ubuntu? jobs to get non-snapshot ("+daily") file names.
- https://jenkins.varnish-software.com/view/VC-4.1/job/varnish-4.1-deb-debian-wheezy-amd64/
-UPSTREAMVERSION=4.1.1 , DEBVERSION=1. (4.1.1-1)
-* Run the varnish-4.1-deb-deploy job to upload the resulting files to the repository.
- https://jenkins.varnish-software.com/view/VC-4.1/job/varnish-4.1-deb-deploy/
+Any intermediate or development builds should be done using the same scripts in the terminal on a development machine.
+
+Prerequisite: Tarball of new release must be on https://repo.varnish-cache.org/source/ including listed in SHA256SUM with a valid signature.
+
+Build jobs are:
+* https://jenkins.varnish-software.com/job/VC4-rpm-el6/
+* https://jenkins.varnish-software.com/job/VC4-rpm-el7/
+* https://jenkins.varnish-software.com/job/VC4-deb/
+
+They need parameters to run builds, primarily RELEASENUMBER (ie. 4.0.3 or 4.1.2). RPM jobs also need RPMRELEASE, which is the x in 4.0.3-x. We don't keep package changelogs. DEBVERSION is currently asked for, but not used.
+
+If the packages does not build, clone the pkg-varnish-cache repo and figure out why in a terminal. Life is short, don't spend time clicking "build now".
+
+When the packages have been built, it is time to run the deploy jobs. These will get the artifacts built by the previous jobs, sign them and upload to repo.varnish-cache.org.
+* https://jenkins.varnish-software.com/job/VC4-rpm-deploy/
+* https://jenkins.varnish-software.com/job/VC4-deb-deploy/
+
+It takes between 1 and 10 minutes from the deploy jobs have run until the files appear on repo.varnish-cache.org.
 
 All done!
