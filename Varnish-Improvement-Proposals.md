@@ -22,6 +22,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP8: No pipe in builtin.vcl in V5]]
 
+[[VIP9: Expand VCL object support]]
+
 # Closed VIPs
 
 # VIP page structure
