@@ -1,6 +1,6 @@
 Currently objects are limited to global objects which have a lifetime of the entire VCL. This VIP is to have objects which can be created during the request and their scope is limited to that request. When the request is done, the objects are destructed.
 
-Here is a VCL snippet which compiles and works with the patch [0] and uses a new libvmod_types [1].
+Here is a VCL snippet which compiles and works with the patch [[0](https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34)] and uses a new libvmod_types [[1](https://github.com/rezan/libvmod-types)].
 
 ```
 import types;
