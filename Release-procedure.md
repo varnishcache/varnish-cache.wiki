@@ -6,7 +6,7 @@
 * Minor (forgotten) patches may be added early on in the beta period. No code changes towards the end of the period.
 * Usually there are 2-3 betas before a release.
 
-On some occasions technology preview (tp) releases have been made. These are pre-beta and for the early adapters.
+On some occasions technology preview (tp) releases have been made. These are pre-beta and for the early adopters.
 
 ## Source release steps
 
