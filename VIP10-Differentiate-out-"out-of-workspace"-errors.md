@@ -14,11 +14,11 @@ Should be obvious from the Synopsis
 
 The error conditions to be differentiated are
 * real workspace exhaustion
-* http_max_hdr exceeded, e.g. in ./bin/varnishd/cache/cache_http.c
-  * http_SetHeader
-  * http_PrintfHeader
-* setting HTTP fields to the empty string which must not be empty (./bin/varnishd/cache/cache_vrt_var.c)
-  * method
-  * url
-  * proto
-  * reason
+* `http_max_hdr` exceeded, e.g. in `./bin/varnishd/cache/cache_http.c`
+  * `http_SetHeader`
+  * `http_PrintfHeader`
+* setting HTTP fields to the empty string which must not be empty (`./bin/varnishd/cache/cache_vrt_var.c`)
+  * `method`
+  * `url`
+  * `proto`
+  * `reason`
