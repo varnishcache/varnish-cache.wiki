@@ -24,6 +24,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP9: Expand VCL object support]]
 
+[[VIP10: Differentiate out "out of workspace" errors]]
+
 # Closed VIPs
 
 # VIP page structure
