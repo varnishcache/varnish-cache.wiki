@@ -22,3 +22,7 @@ The error conditions to be differentiated are
   * `url`
   * `proto`
   * `reason`
+
+Design plan noted by @lkarsten in https://varnish-cache.org/trac/ticket/1856#comment:10
+
+> The ws overflow handling is wrong, but generalised it is a "vcl author did something stupid" kind of situation. Add a vcl_500 sub where a one-off 500 error can be configured, instead of the static one we serve now. We discussed this on the Rotterdam VDD, and the controversy was that the canned response should be per-request configurable. One solution to this is to allow the 500 response to be a 302, where the admin can redirect to a more descriptive page. 
