@@ -1,4 +1,4 @@
-[intended audience: Varnish developers]
+_intended audience: Varnish developers_
 
 We run the Coverity on the master branch. This is an online tool, free for open-source software, that does static code analysis. Per their qoutas, it is run weekly from the VS jenkins server.
 
