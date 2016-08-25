@@ -1,5 +1,7 @@
 # Varnish-Cache wiki
 
+Welcome to the Varnish Cache wiki. It is primarily used for information for developers. Administrator/user help can be found on the main web page.
+
 * [FAQ](FAQ)
 * [Varnish Improvement Proposals (VIPs)](Varnish-Improvement-Proposals)
 
