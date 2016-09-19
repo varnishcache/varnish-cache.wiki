@@ -55,7 +55,7 @@ sub vcl_deliver
 }
 ```
 
-A theoretical curl/http example:
+A theoretical curl/http example using casting syntax:
 
 ```
 import http;
@@ -63,21 +63,21 @@ import http;
 sub vcl_recv
 {
   //http request #1
-  new req.var.h1 = http.request();
-  req.var.h1.set_header("foo", "bar");
-  req.var.h1.set_url("POST", "http://host1/blah?ok=true");
-  req.var.h1.send();
+  new (req)h1 = http.request();
+  h1.set_header("foo", "bar");
+  h1.set_url("POST", "http://host1/blah?ok=true");
+  h1.send();
 
   //http request #2 (we dont read it so its async)
-  new req.var.h2 = http.request();
-  req.var.h2.set_url("GET", "http://host2/ping");
-  req.var.h2.send();
+  new (req)h2 = http.request();
+  h2.set_url("GET", "http://host2/ping");
+  h2.send();
 }
 
 sub vcl_deliver
 {
   //reference and read http request #1 and block for result
-  set resp.http.X-test-response-code = req.var.h1.get_response_code();
+  set resp.http.X-test-response-code = h1.get_response_code();
 }
 ```
 
