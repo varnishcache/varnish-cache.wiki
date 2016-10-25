@@ -30,6 +30,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP12: vmod polymorphism (for type conversions)]]
 
+[[VIP13: VMOD versioning]]
+
 # Closed VIPs
 
 # VIP page structure
