@@ -6,6 +6,8 @@ Remodelling of Shared Memory
 
 To make it possible for VMODS til add counters and VSL records
 
+To make shm file self-describing across versions etc.
+
 # How?
 
 VSC counters will get a unique numeric ID like SLT tags.
