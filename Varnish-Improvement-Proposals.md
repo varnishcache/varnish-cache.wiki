@@ -26,6 +26,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP10: Differentiate out "out of workspace" errors]]
 
+[[VIP11: Shared Memory revamp]]
+
 # Closed VIPs
 
 # VIP page structure
