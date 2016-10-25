@@ -28,6 +28,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP11: Shared Memory revamp]]
 
+[[VIP12: vmod polymorphism (for type conversions)]]
+
 # Closed VIPs
 
 # VIP page structure
