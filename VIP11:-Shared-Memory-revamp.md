@@ -14,10 +14,12 @@ In both cases the name is no longer unique, since a newer version of a VMOD may 
 
 Descriptions of the VSC counters and SLT tags, including the numeric-ID -> name translation is stored in a .JSON file next to the SHMLOG file.
 
-The MGT process recreates this file for every worker process restart, and any vmods loaded append to this file.
+The MGT process recreates this .JSON file for every worker process restart.
 
-When VMODs are loaded, they register their SLT and VSC requirements, with the JSON descriptions that goes with them.
+The worker process appends to the JSON structure, both for its own VSC/SLT and for VMODS additions, but create/write/renames a new JSON file so that the primary filename always leads to consistent JSON.
+
+When VMODs are loaded, they register their SLT and VSC requirements with the worker process along with the JSON descriptions that goes with them. (This should happen from generated code, see below).
 
 VSL_tag_e becomes "struct VSL_tag { unsigned id };" to allow allocation of new ids for VMODS.
 
-VSC + SLT described in .RST files (.vcc for VMOD) and python spits out C structs and JSON descriptions.
+VSC + SLT described in .RST files (.vcc for VMOD) and python spits out C structs & register code (.h + .c) including the JSON descriptions.
