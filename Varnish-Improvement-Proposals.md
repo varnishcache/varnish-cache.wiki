@@ -28,6 +28,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP13: VMOD versioning]]
 
+[[VIP14: *.body access]]
+
 # Closed VIPs
 
 VIP5: Remote test-run reporting facility
