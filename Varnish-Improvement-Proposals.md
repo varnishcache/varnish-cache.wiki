@@ -24,8 +24,6 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP9: Expand VCL object support]]
 
-[[VIP10: Differentiate out "out of workspace" errors]]
-
 [[VIP11: Shared Memory revamp]]
 
 [[VIP12: vmod polymorphism (for type conversions)]]
@@ -33,6 +31,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 [[VIP13: VMOD versioning]]
 
 # Closed VIPs
+
+VIP10: Differentiate out "out of workspace" errors
 
 # VIP page structure
 
