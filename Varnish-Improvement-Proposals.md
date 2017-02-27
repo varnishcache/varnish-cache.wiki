@@ -30,6 +30,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP14: *.body access]]
 
+[[VIP15: Specifying source address for outgoing sockets]]
+
 # Closed VIPs
 
 VIP5: Remote test-run reporting facility
