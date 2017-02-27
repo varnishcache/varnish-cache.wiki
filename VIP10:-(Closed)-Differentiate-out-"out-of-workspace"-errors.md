@@ -1,3 +1,7 @@
+# Closed
+
+The new general VCL_FAIL mechanism solves this problem.
+
 # Synopsis
 
 The out-of-workspace error reporting mechanism is currently (mis-) used for various error conditions which makes it unnecessarily hard for users to determine the actual error condition. We should put in place good error reporting
