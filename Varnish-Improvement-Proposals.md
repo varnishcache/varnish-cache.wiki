@@ -32,6 +32,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP15: Specifying source address for outgoing sockets]]
 
+[[VIP16: Retire vcl_dir and vmod_dir parameters]]
+
 # Closed VIPs
 
 VIP5: Remote test-run reporting facility
