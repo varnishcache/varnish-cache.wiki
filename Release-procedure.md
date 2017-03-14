@@ -15,6 +15,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Run ``rst2html --halt=2 changes.rst >> /dev/null`` to detect syntax errors before commiting. (they will fail make distcheck)
 * Writing a changelog that is both exact and understandable for non-devs isn't easy. Consider running the draft by #varnish-dev and get feedback.
 * Update `configure.ac` with the new version number.
+* Update the "Via:" header in cache/cache_req_fsm.c
 * Commit these to files under a "Preparing for y.x.z release" message.
 * Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
 * Push the changes, and make sure that the jenkins jobs (both source and packaging) build successfully.
