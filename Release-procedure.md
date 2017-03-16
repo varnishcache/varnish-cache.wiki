@@ -33,7 +33,7 @@ adding such a tag does not alter the commit id, so you can use the tarball alrea
 * Make sure that the tarball is world readable. ``chmod 0644 varnish-x.y.z.tar.gz``
 * Make a GPG signature of SHA256SUM with the repo GPG key. Put the signature file back as SHA256SUM.gpg in the source/ folder. This is done on a different server (script in ~lkarsten) and not documented publicly.
 * Add the release to www.varnish-cache.org in homepage.git.
-  index.rst and docs/index.rst
+  index.rst, docs/index.rst and _template/navbar
 * Add the release to tools/0200 for automatic doc-build on homepage (ask phk)
 * Send announcement email to varnish-announce@. Email should contain link to the tarball and a link to the changelog.
 you'll need to approve the post here:  https://www.varnish-cache.org/lists/mailman/admindb/varnish-announce
