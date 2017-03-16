@@ -47,18 +47,17 @@ Any intermediate or development builds should be done using the same scripts in 
 Prerequisite: Tarball of new release must be on https://repo.varnish-cache.org/source/ including listed in SHA256SUM with a valid signature.
 
 Build jobs are:
-* https://jenkins.varnish-software.com/job/VC4-rpm-el6/
-* https://jenkins.varnish-software.com/job/VC4-rpm-el7/
-* https://jenkins.varnish-software.com/job/VC4-deb/
+* https://jenkins.varnish-software.com/job/VC45-rpm-el6/
+* https://jenkins.varnish-software.com/job/VC45-rpm-el7/
+* https://jenkins.varnish-software.com/job/VC45-deb/
 
 They need parameters to run builds, primarily RELEASENUMBER (ie. 4.0.3 or 4.1.2). RPM jobs also need RPMRELEASE, which is the x in 4.0.3-x. We don't keep package changelogs. DEBVERSION is currently asked for, but not used.
 
 If the packages does not build, clone the pkg-varnish-cache repo and figure out why in a terminal. Life is short, don't spend time clicking "build now".
 
-When the packages have been built, it is time to run the deploy jobs. These will get the artifacts built by the previous jobs, sign them and upload to repo.varnish-cache.org.
-* https://jenkins.varnish-software.com/job/VC4-rpm-deploy/
-* https://jenkins.varnish-software.com/job/VC4-deb-deploy/
+When the packages have been built, it is time to run the deploy jobs. These will get the artifacts built by the previous jobs, sign them and upload to https://packagecloud.io/varnishcache/
 
-It takes between 1 and 10 minutes from the deploy jobs have run until the files appear on repo.varnish-cache.org.
+* https://jenkins.varnish-software.com/job/VC45-deb-packagecloud-{distrocode}/
+* https://jenkins.varnish-software.com/job/VC45-rpm-packagecloud-{distrocode}/
 
 All done!
