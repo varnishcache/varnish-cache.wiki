@@ -10,6 +10,8 @@ On some occasions technology preview (tp) releases have been made. These are pre
 
 ## Source release steps
 
+* All releases are cut of a branch, so we have it available should a CVE need patching.
+
 * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
 * Update `doc/changes.rst`, and add a new section for the new release.
 * Run ``rst2html --halt=2 changes.rst >> /dev/null`` to detect syntax errors before commiting. (they will fail make distcheck)
