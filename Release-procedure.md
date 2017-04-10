@@ -20,8 +20,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update the "Via:" header in cache/cache_req_fsm.c
 * Commit these two files under a "Preparing for y.x.z release" message.
 * Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
-* Push the changes, and make sure that the jenkins jobs (both source and packaging) build successfully.
- https://jenkins.varnish-software.com/view/VC-4.1/
+* Push the changes, and make sure that the VTEST & Travis jobs (both source and packaging) build successfully.
 * If all jobs pass, you are ready to tag the release.
   ``git tag -a varnish-x.y.z`` with commit message "Releasing x.y.z."
   ``git push --tags``
