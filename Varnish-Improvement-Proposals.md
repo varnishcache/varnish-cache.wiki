@@ -32,7 +32,7 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP15: Specifying source address for outgoing sockets]]
 
-[[VIP16: Retire vcl_dir and vmod_dir parameters]]
+[[VIP16: Retire parameters aliases]]
 
 # Closed VIPs
 
