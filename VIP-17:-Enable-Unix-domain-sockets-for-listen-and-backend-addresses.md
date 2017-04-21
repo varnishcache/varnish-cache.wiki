@@ -1,11 +1,16 @@
-Use cases:
+# Synopsis
+Allow unix domain sockets as a listen address for Varnish (``-a`` option) and as addresses for backends, and for use in ACLs. Obtain credentials of the peer process connected on a UDS, such as uid and gid, for use in VCL.
+
+# Why?
 * Eliminate the overhead of TCP/loopback for connections with peers that are colocated on a host with Varnish.
 * Restrict who can send requests to Varnish by setting permissions on the UDS path of the listen address.
   * (But see the discussion below about getting this right portably.)
 * Make it possible for a backend peer to require restricted credentials for the Varnish process by setting permissions on the UDS path on which it listens.
-* Obtain peer credentials from the UDS, such as uid and gid, in order to:
+* Peer credentials make it possible to:
   * Make information about the peer available in VCL and the log.
   * Extend ACLs to make it possible to place further restrictions on peers connecting to the listen address.
+
+An obvious application is the use of SSL offloaders connecting to the listen address, and SSL "onloaders" as backends. UDS would eliminate the TCP overhead, and the ability to restrict the credentials of peers mitigates the risks of man-in-the-middle. Both haproxy and nginx/ProxyPass, among others, support UDS addresses in "both directions", so they are candidates for this purpose. A notable exception is hitch, which currently only supports TCP connections. I would be happy to help the hitch project support UDS (shouldn't be hard at all).
 
 I would like to make this contribution for the September 2017 release. With the VIP I'd like to clarify:
 
@@ -14,9 +19,8 @@ I would like to make this contribution for the September 2017 release. With the 
 * Additions/changes to VCL and other changes in naming, such as the ``-a`` option and backend definitions.
 * If someone knows a reason why we shouldn't do this at all, this is the place to say so.
 
-An obvious application is the use of SSL offloaders connecting to the listen address, and SSL "onloaders" as backends. UDS would eliminate the TCP overhead, and the ability to restrict the credentials of peers mitigates the risks of man-in-the-middle. Both haproxy and nginx/ProxyPass, among others, support UDS addresses in "both directions", so they are candidates for this purpose. A notable exception is hitch, which currently only supports TCP connections. I would be happy to help the hitch project support UDS (shouldn't be hard at all).
-
-# Address notation
+# How?
+## Address notation
 I suggest that we require a prefix such as ``unix:`` to identify UDS addresses (nginx uses ``unix:``, haproxy uses ``unix@``):
 ```
 varnishd -a unix:/path/to/uds
@@ -36,7 +40,7 @@ I suggest the last option, comments welcome.
 
 ``.port`` in a backend definition is already optional, and is unnecessary for a UDS. Should it be an error to specify a port when a UDS is specified, or should it be ignored? Comments welcome.
 
-# Access permissions on the listen address
+## Access permissions on the listen address
 For the ``-a`` address, I suggest an optional means of specifying who can access the UDS:
 ```
 varnishd -a unix:/path/to/uds:uid=foo,gid=bar
@@ -65,7 +69,7 @@ If no access restrictions were requested, then don't manipulate ownership, let b
 
 Comments and corrections on this section are very much welcome.
 
-# VSA and VTCP
+## VSA and VTCP
 Extending these interfaces, in their current form, to accommodate UDS is a piece of cake.
 
 VSA can just as easily encapsulate ``sockaddr_un`` as it currently does for the ip4 and ip6 types.
@@ -84,7 +88,7 @@ My main question about all this is: are there plans to significantly revise VSA 
 
 A minor issue is that the name ``VTCP`` (all of the ``VTCP_*`` functions, the source name ``vtcp.c``, etc.) becomes a misnomer if it also covers UDS. We could just live with that. OTOH a single git commit could change it all at once, although we might have to bikeshed over a new name (``VSOCK``?).
 
-# Peer credentials
+## Peer credentials
 The good news is that all of the platforms listed as level A and B in "Picking Platforms" (the phk rant) have the means to obtain credentials of the peer on a connected UDS.
 
 The bad news is that there's no standard, they're all different, and they encompass different information.
@@ -108,7 +112,7 @@ So it appears that the least common denominator is EUID and EGID (assuming that'
 
 Because of all of the platform dependencies, there will have to be something like ``cred_compat.h`` full of ``#ifdef``s, and probably some ``configure.ac`` logic to figure it all out. We'll also have to decide what to do when Varnish is built on a platform where we find none of the above.
 
-# Address naming
+## Address naming
 Getting back to ``VTCP_name``, ``_hisname`` and ``_myname``: these are currently hard-wired in their signatures for an address and a port, and they're spread out all over the place in Varnish.
 
 IMO the least obtrusive way to adapt this for UDS would be to generate the UDS path in the address position, and generate a string ``"<uid>:<gid>"`` where the port is currently generated. Or we could bite the bullet by changing these three functions to something less hard-wired, then go find all of the places where they are called and figure out what to do. I suggest the less obtrusive option, at least in an initial implementation, although admittedly the more difficult option may be the right thing in the long run. Comments are welcome.
@@ -117,7 +121,7 @@ Assuming we go for ``"<uid>:<gid>"`` in the "port" position -- we could generate
 
 We'd have to decide what to do on a platform where we don't have a way (or haven't figured out how) to get the peer credentials. Generate ``":"`` or ``"?:?"``? Comments welcome again.
 
-# VCL/VRT
+## VCL/VRT
 Additions and changes to VCL and VRT involve:
 * VCL variables ``*.ip``: ``client.ip``, ``local.ip``, ``server.ip``, ``remote.ip`` and ``beresp.backend.ip``
 * VCL data type IP
