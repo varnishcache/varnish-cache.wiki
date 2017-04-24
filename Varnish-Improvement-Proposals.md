@@ -34,6 +34,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP16: Retire parameters aliases]]
 
+[[VIP 17: Enable Unix domain sockets for listen and backend addresses]]
+
 # Closed VIPs
 
 VIP5: Remote test-run reporting facility
