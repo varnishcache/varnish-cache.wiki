@@ -1,6 +1,6 @@
 # Synopsis
 
-Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (``-a`` option) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as `uid` and `gid`, for use in VCL.
+Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (``-a`` and ``-T`` options) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as `uid` and `gid`, for use in VCL.
 
 # Named listen addresses
 
