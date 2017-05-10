@@ -32,7 +32,9 @@ As far as I can tell, the sphinx directive syntax is `\n..<whitespace><directive
 
 That shouldn't be too hard to parse in a stand-alone python program for code generation.
 
-The problem with sphinx extensions is that unknown ones are "an level 3 error", which means that we probably cannot use a .RST file with a `.. varnish::` extension as github README (somebody try this...)
+Github seems to render unknown directives as a code block: https://github.com/bsdphk/sandbox
+
+That means that whatever we "feed" the directive, has to be *very* human readable, if the idea of using the VCC's controlling `.rst` file as github `README.rst` -- This may be the biggest challenge.
 
 As for the actual sphinx extension, it seems to be possible to store it locally in the tree, using something like this::
 
