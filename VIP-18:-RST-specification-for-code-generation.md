@@ -2,6 +2,14 @@
 
 Replace `.vcc` file format with `.rst`
 
+Change the VMOD development model so that VCC files can be retired, and an RST file becomes the sole source of information about a VMOD.
+
+Rather than converting VCC to RST (and then having issues like having to maintain documentation in two places on web-hosted repositories like github or gitlab, which expect a README in the repo root), the RST file should be able to serve for documentation without changes, and RST/python directives would be used for the VMOD declarations currently written in VCC.
+
+This topic has come up in conversations on IRC, and @Dridi and @Geoff have expressed interest in getting something going, but it hasn't gotten far past the stage of "we ought to do that".
+
+For VMOD authors, this change would be "wreckage-complete" (that is, as comprehensively wreckaging as anything could be) if VCCs immediately become obsolete in 6.0. So if we do it, we should do it so that VCCs files are deprecated but still work for at least another release, maybe for the next two releases (i.e for another year).
+
 # Why?
 
 The `.vcc` formats use of "\n$" is a gross hack and not very friendly to anybody.
@@ -23,6 +31,8 @@ I'm not very keen on putting private Sphinx extensions in front of code compilat
 As far as I can tell, the sphinx directive syntax is `\n..<whitespace><directive>::<whitespace>` and the directive continues until but doesn't include the next `\n<nonwhitespace>`
 
 That shouldn't be too hard to parse in a stand-alone python program for code generation.
+
+The problem with sphinx extensions is that unknown ones are "an level 3 error", which means that we probably cannot use a .RST file with a `.. varnish::` extension as github README (somebody try this...)
 
 As for the actual sphinx extension, it seems to be possible to store it locally in the tree, using something like this::
 
