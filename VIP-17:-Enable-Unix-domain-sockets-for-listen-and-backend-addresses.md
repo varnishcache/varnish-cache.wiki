@@ -1,6 +1,6 @@
 # Synopsis
 
-Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (``-a`` option) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as uid and gid, for use in VCL.
+Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (``-a`` option) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as `uid` and `gid`, for use in VCL.
 
 # Named listen addresses
 
@@ -71,7 +71,14 @@ Being transport-independent, it also means that it can accommodate future transp
 
 # Why?
 
-TODO
+The main reason to use a UDS is that it works like TCP sockets (reliable bidirectional byte stream behind a file descriptor) and would likely not be too intrusive in the existing code base.
+
+Other noteworthy reasons:
+
+- Eliminate the overhead of TCP/loopback for connections with peers that are co-located on a host with Varnish
+- The possibility to query the peer process credentials and restrict access using regular filesystem permissions
+
+A common case for co-locating Varnish with a peer is the need of a TLS proxy for HTTPS. On both client and backend sides, a UDS should work seamlessly with the PROXY protocol.
 
 # How?
 
