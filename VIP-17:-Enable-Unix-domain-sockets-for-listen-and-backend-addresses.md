@@ -37,7 +37,7 @@ The advantage of `beresp.storage` over `beresp.storage_hint` is the strong typin
 
 Named listen addresses will work like storage backends in that regard (generic names being `a0`, `a1`, `aN` etc).
 
-Example: `varnishd -a public_http=:80 -a public_https=:8433,PROXY admin=:1234 [...]`
+Example: `varnishd -a public_http=:80 -a public_https=:8443,PROXY admin=:1234 [...]`
 
 You can then use the logical names in your VCL:
 
