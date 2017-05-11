@@ -2,11 +2,11 @@
 
 Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (`-a`, `-T` and `-M` options) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as `uid` and `gid`, for use in VCL.
 
-# Named listen addresses
+## Named listen addresses
 
 This is not directly related to UDS, but this change would solve some of the problems and mitigate some the complexity raised by the [original draft](https://github.com/varnishcache/varnish-cache/wiki/VIP-17:-Enable-Unix-domain-sockets-for-listen-and-backend-addresses/ce34e45b826ccb29ae49bf4f2b099aed12ec31e2). Because this change has already been accepted, there is no VIP to link to, and no documentation to refer to until it is implemented. For convenience it is described here.
 
-## Influence
+### Influence
 
 This feature is similar to how storage backends are exposed in VCL, they have a name that can then be used in VCL, and when a name is omitted, generic names are attributed (`s0`, `s1`, `sN` etc).
 
@@ -33,7 +33,7 @@ sub vcl_backend_response {
 
 The advantage of `beresp.storage` over `beresp.storage_hint` is the strong typing guaranteeing that VCL won't compile if there is a typo in the storage name.
 
-## Implementation
+### Implementation
 
 Named listen addresses will work like storage backends in that regard (generic names being `a0`, `a1`, `aN` etc).
 
@@ -59,11 +59,11 @@ Actual names of the variables used to access this information in VCL hasn't been
 
 The benefits are the ability to reuse the same VCL when all `varnishd` instances in a cluster may not be able to provide consistent listen interfaces or port numbers.
 
-## Security concerns
+### Security concerns
 
 This is not a security feature despite what the example above may suggest. Using this as a security measures implies the assumption that the network is actually secured before traffic hits Varnish on the `admin` listen address for example (firewalls and all that jazz).
 
-## Testing
+### Testing
 
 We can expose additional macros for listen addresses. For example with a `v1` varnish instance:
 
@@ -74,7 +74,7 @@ We can expose additional macros for listen addresses. For example with a `v1` va
 - `v1_port_a0`: `a0`'s listen port
 - `v1_sock_a0`: `a0`'s listen address+port
 
-## Benefits
+### Benefits
 
 Once again strong typing, because port numbers in VCL and in the `varnishd` command line may get out of sync without being noticed. Here a typo in the name prevents the VCL from compiling. It's also a transport-independent alternative to ACLs, as shown in the purge example above.
 
