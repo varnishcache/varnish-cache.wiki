@@ -130,4 +130,16 @@ The `.path` field would be enough in itself to declare a backend (like `.host`) 
 
 By adding a parameter (for example `uds_path`) akin to `vcl_path` and `vmod_path` to maintain a PATH where to look sockets up we could allow relative paths on the backend side.
 
-TODO (don't think I'm finished yet!)
+## Peer credentials
+
+Getting the peer credentials is not portable, and the least common denominator seems to be the `euid` and `egid`. We probably want to extract them both as names and numbers. See Geoff's [draft](https://github.com/varnishcache/varnish-cache/wiki/VIP-17:-Enable-Unix-domain-sockets-for-listen-and-backend-addresses/ce34e45b826ccb29ae49bf4f2b099aed12ec31e2#peer-credentials) for the technical details.
+
+## VCL/VRT
+
+TODO
+
+# Needs further discussions
+
+On the VCL side, what happens if in the future a jail performs a `chroot`? Users would have similar problems with today's `std.fileread`.
+
+During the first planning session for Varnish 6 we agreed that UDS addresses would be kept separate from suckaddr. Is the question of naming from the [original draft](https://github.com/varnishcache/varnish-cache/wiki/VIP-17:-Enable-Unix-domain-sockets-for-listen-and-backend-addresses/ce34e45b826ccb29ae49bf4f2b099aed12ec31e2#address-naming) still relevant?
