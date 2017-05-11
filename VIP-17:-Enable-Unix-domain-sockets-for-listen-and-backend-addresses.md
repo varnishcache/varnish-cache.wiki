@@ -1,6 +1,6 @@
 # Synopsis
 
-Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (``-a`` and ``-T`` options) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as `uid` and `gid`, for use in VCL.
+Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (`-a`, `-T` and `-M` options) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as `uid` and `gid`, for use in VCL.
 
 # Named listen addresses
 
@@ -63,6 +63,17 @@ The benefits are the ability to reuse the same VCL when all `varnishd` instances
 
 This is not a security feature despite what the example above may suggest. Using this as a security measures implies the assumption that the network is actually secured before traffic hits Varnish on the `admin` listen address for example (firewalls and all that jazz).
 
+## Testing
+
+We can expose additional macros for listen addresses. For example with a `v1` varnish instance:
+
+- `v1_addr`: the first listen address
+- `v1_port`: the first listen port
+- `v1_sock`: the first listen address+port
+- `v1_addr_a0`: `a0`'s listen address
+- `v1_port_a0`: `a0`'s listen port
+- `v1_sock_a0`: `a0`'s listen address+port
+
 ## Benefits
 
 Once again strong typing, because port numbers in VCL and in the `varnishd` command line may get out of sync without being noticed. Here a typo in the name prevents the VCL from compiling. It's also a transport-independent alternative to ACLs, as shown in the purge example above.
@@ -82,4 +93,41 @@ A common case for co-locating Varnish with a peer is the need of a TLS proxy for
 
 # How?
 
-TODO
+## Listen address notation
+
+On the listen side, expecting an absolute path would prevent ambiguity with IP addresses or ports:
+
+```
+varnishd -a /path/to/http.sock -T /path/to/cli.sock [...]
+```
+
+As it is common with other varnishd options, we can pass additional parameters:
+
+```
+varnishd -T /path/to/cli.sock,uid=varnish,gid=varnish
+```
+
+However this introduces an ambiguity for PROXY protocol in the `-a` option. The syntax can be changed to:
+
+```
+varnishd -a /path/to/http.sock,proto=<proto>,uid=varnish,mode=0600 [...]
+```
+
+The `-M` option being of the connect persuasion, it wouldn't take additional parameters to the absolute path.
+
+## Backend address notation
+
+On the backend side we can avoid ambiguity by introducing a new `.path` field:
+
+```
+backend local {
+    .path = "/path/to/backend.sock";
+    # or maybe .unix or .uds instead?
+}
+```
+
+The `.path` field would be enough in itself to declare a backend (like `.host`) and would be mutual exclusive with `.host` and `.port`.
+
+By adding a parameter (for example `uds_path`) akin to `vcl_path` and `vmod_path` to maintain a PATH where to look sockets up we could allow relative paths on the backend side.
+
+TODO (don't think I'm finished yet!)
