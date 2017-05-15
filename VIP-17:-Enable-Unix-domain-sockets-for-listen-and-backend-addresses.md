@@ -63,7 +63,8 @@ The benefits are the ability to reuse the same VCL when all `varnishd` instances
 
 This is not a security feature despite what the example above may suggest. Using this as a security measures implies the assumption that the network is actually secured before traffic hits Varnish on the `admin` listen address for example (firewalls and all that jazz).
 
-I don't agree entirely, the root@ may want to restrict the paths to backends.
+phk: I don't agree entirely, the root@ may want to restrict the paths to backends.
+dridi: I'm not sure I understand, this is not about UDS yet, only named listen addresses in general.
 
 ### Testing
 
@@ -149,5 +150,7 @@ TODO
 3. During the first planning session for Varnish 6 we agreed that UDS addresses would be kept separate from suckaddr. (How?) Is the question of naming from the [original draft](https://github.com/varnishcache/varnish-cache/wiki/VIP-17:-Enable-Unix-domain-sockets-for-listen-and-backend-addresses/ce34e45b826ccb29ae49bf4f2b099aed12ec31e2#address-naming) still relevant?
 
 4. What happens if the VCL asks for remote.ip.port() ?
+
+dridi: I'm supposed to answer that in the VCL/VRT section but I haven't yet. I need to browse the planning session logs because I think we agreed that with the lack of IP address, `*.ip` should be `NULL` and IP-related facilities (eg. ACLs, `std.port`...) should gracefully fail if they encounter `NULL`.
 
 5. What happens if the VCL asks for remote.ip.uid() on a IPv4/6 socket ?
