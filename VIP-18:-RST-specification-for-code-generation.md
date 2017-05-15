@@ -57,3 +57,13 @@ As for the actual sphinx extension, it seems to be possible to store it locally 
      
      # Add any paths that contain templates here, relative to this directory.
      templates_path = ['=templates']
+
+# Status: On Hold
+
+I'm putting this VIP on hold for now, for the following three reasons:
+
+1.  I spent a day playing with sphinx/docutils extensions, and while it is hairy, it certainly has potential for improving the *typography* of our docs, but it will not materially add to the *informative content* thereof.
+
+2.  The idea that the same file can be used as github README and specification file dies with githubs (wise!) decision to not support RST extension directives.
+
+3.  We have a handful of ideas in the pipeline (variables, counters etc.) which requires us to extend the specification for VMODs in as of yet unknown ways.  Until we have some idea about what information that needs to capture and what code it needs to produce, I'd prefer to not add another level of complexity to our process.
