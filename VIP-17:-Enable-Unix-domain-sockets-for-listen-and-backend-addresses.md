@@ -37,7 +37,7 @@ The advantage of `beresp.storage` over `beresp.storage_hint` is the strong typin
 
 Named listen addresses will work like storage backends in that regard (generic names being `a0`, `a1`, `aN` etc).
 
-Example: `varnishd -a public_http=:80 -a public_https=:8443,PROXY admin=:1234 [...]`
+Example: `varnishd -a public_http=:80 -a public_https=:8443,PROXY -a admin=:1234 [...]`
 
 You can then use the logical names in your VCL:
 
@@ -59,11 +59,46 @@ Actual names of the variables used to access this information in VCL hasn't been
 
 The benefits are the ability to reuse the same VCL when all `varnishd` instances in a cluster may not be able to provide consistent listen interfaces or port numbers.
 
+### String conversion
+
+_the string conversion section hasn't been discussed yet_
+
+Objects of type listen_address could be used where strings are expected and be converted to the address part of the `-a` option (that is, excluding the parameters).
+
+Example: `varnishd -a public_http=:80 -a public_https=:8443,PROXY -a admin=:1234 [...]`
+
+```vcl
+sub vcl_deliver {
+    set resp.http.Address = local.address;
+}
+```
+
+A non-synthetic response may contain one of the following headers:
+
+- `Address: :80`
+- `Address: :8443`
+
+In the case of unix domain sockets, automatic conversion to a string could be used for regular expression matching of the paths for example:
+
+```vcl
+sub vcl_recv {
+    if (req.method == "PURGE") {
+        # there may be more than one admin UDS
+        if (local.address !~ "admin\.sock$") {
+            return (synth(405));
+        }
+        return (purge);
+    }
+
+}
+```
+
 ### Security concerns
 
-This is not a security feature despite what the example above may suggest. Using this as a security measures implies the assumption that the network is actually secured before traffic hits Varnish on the `admin` listen address for example (firewalls and all that jazz).
+This is not a security feature despite what all the examples above may suggest. Using this as a security measures implies the assumption that the network is actually secured before traffic hits Varnish on the `admin` listen address for example (firewalls and all that jazz).
 
 phk: I don't agree entirely, the root@ may want to restrict the paths to backends.
+
 dridi: I'm not sure I understand, this is not about UDS yet, only named listen addresses in general.
 
 ### Testing
@@ -138,6 +173,10 @@ By adding a parameter (for example `uds_path`) akin to `vcl_path` and `vmod_path
 Getting the peer credentials is not portable, and the least common denominator seems to be the `euid` and `egid`. We probably want to extract them both as names and numbers. See Geoff's [draft](https://github.com/varnishcache/varnish-cache/wiki/VIP-17:-Enable-Unix-domain-sockets-for-listen-and-backend-addresses/ce34e45b826ccb29ae49bf4f2b099aed12ec31e2#peer-credentials) for the technical details.
 
 ## VCL/VRT
+
+The backend notation was already described above, but filed under the "notation" category rather than VCL. This section is more about the VCL changes in the context of a transaction.
+
+### IP addresses
 
 TODO
 
