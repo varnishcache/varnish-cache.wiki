@@ -178,18 +178,45 @@ The backend notation was already described above, but filed under the "notation"
 
 ### IP addresses
 
+The obvious implication of a UDS listen address is the lack of values for the `*.ip` variables.
+
+This could be solved by making all uses of `VCL_IP` _gracefully_ fail in the presence of a `NULL` IP address. So an ACL match '\~' would always fail and a negative match '!\~' would always succeed.
+
+What happens when a UDS gets IP addresses from a PROXY header? One solution could be to set `server.ip` and `client.ip` accordingly and leave the `local.ip` and `remote.ip` variables `NULL`. It would preserve this pattern:
+
+```vcl
+sub vcl_recv {
+    if (local.ip != server.ip) {
+        # PROXY protocol detected
+        set req.X-Forwarded-Proto = "https"; # for instance
+    }
+}
+```
+
+### port, euid, egid
+
 TODO
 
 # Needs further discussions
 
-1. What happens to struct suckaddr ?  We added that to avoid lugging around sockaddr_storage all over the place and it shaves something like 4x96 bytes off the size of a session ?
+1. phk: What happens to struct suckaddr ?  We added that to avoid lugging around sockaddr_storage all over the place and it shaves something like 4x96 bytes off the size of a session ?
 
-2. On the VCL side, what happens if in the future a jail performs a `chroot`? Users would have similar problems with today's `std.fileread`.
+dridi: In the case of a UDS, we can keep track of the sockaddr_un with the rest of the `-a` parameters and use a pointer to that "pseudo-static" struct in the suckaddr union. That shouldn't increase the overall size.
 
-3. During the first planning session for Varnish 6 we agreed that UDS addresses would be kept separate from suckaddr. (How?) Is the question of naming from the [original draft](https://github.com/varnishcache/varnish-cache/wiki/VIP-17:-Enable-Unix-domain-sockets-for-listen-and-backend-addresses/ce34e45b826ccb29ae49bf4f2b099aed12ec31e2#address-naming) still relevant?
+2. phk: On the VCL side, what happens if in the future a jail performs a `chroot`? Users would have similar problems with today's `std.fileread`.
 
-4. What happens if the VCL asks for remote.ip.port() ?
+dridi: That would indeed be a problem for backends.
+
+3. phk: During the first planning session for Varnish 6 we agreed that UDS addresses would be kept separate from suckaddr. (How?)
+
+dridi: See question 1, then we can figure what to do in code branching on the suckaddr type.
+
+4. dridi: Is the question of naming from the [original draft](https://github.com/varnishcache/varnish-cache/wiki/VIP-17:-Enable-Unix-domain-sockets-for-listen-and-backend-addresses/ce34e45b826ccb29ae49bf4f2b099aed12ec31e2#address-naming) still relevant?
+
+5. phk: What happens if the VCL asks for remote.ip.port() ?
 
 dridi: I'm supposed to answer that in the VCL/VRT section but I haven't yet. I need to browse the planning session logs because I think we agreed that with the lack of IP address, `*.ip` should be `NULL` and IP-related facilities (eg. ACLs, `std.port`...) should gracefully fail if they encounter `NULL`.
 
-5. What happens if the VCL asks for remote.ip.uid() on a IPv4/6 socket ?
+6. phk: What happens if the VCL asks for remote.ip.uid() on a IPv4/6 socket ?
+
+dridi: Same as question 5, although with subtle differences. In both questions the syntax is wrong anyway.
