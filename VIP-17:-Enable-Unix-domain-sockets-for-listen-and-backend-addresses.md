@@ -178,7 +178,7 @@ The backend notation was already described above, but filed under the "notation"
 
 ### IP addresses
 
-The obvious implication of a UDS listen address is the lack of values for the `*.ip` variables.
+The obvious implication of a UDS listen address is the lack of values for the `*.ip` variables (same on the backend side for `beresp.backend.ip`).
 
 This could be solved by making all uses of `VCL_IP` _gracefully_ fail in the presence of a `NULL` IP address. So an ACL match '\~' would always fail and a negative match '!\~' would always succeed.
 
@@ -195,7 +195,42 @@ sub vcl_recv {
 
 ### port, euid, egid
 
-TODO
+Much like we may access port numbers via `*.ip` variables, we want to access credentials of a UDS peer. We can do that using the `std` VMOD.
+
+In the case of `std.port`, it could fail _gracefully_ like ACLs when a `NULL` IP address is submitted by returning `-1`.
+
+The `std` VMOD could then learn new functions:
+
+- `std.uid`
+- `std.gid`
+- `std.uid_name`
+- `std.gid_name`
+
+Example:
+
+```vcl
+import std;
+
+sub vcl_recv {
+    std.log("euid: " + std.uid(local.address));
+}
+```
+
+If `local.address` is not a UDS, numeric variants could also return `-1` and name variants could return `NULL`. The functions could also take fallback parameters, possibly with a default value to the ones suggested (`-1` and `NULL`).
+
+_The consensus seems to lean towards naming functions by omitting the "effective" e from `e[ug]id`._
+
+### beresp.backend.ip
+
+This variable should obviously be `NULL` in the case of a UDS backend if we follow the rules described above. However it is already possible to write a backend implementation not based on TCP/IP (see [fsbackend](https://github.com/mbgrydeland/libvmod-fsbackend) for example) and `NULL` seems to already be the way to go.
+
+The question here is more whether we need something like `beresp.backend.path` in addition to the `ip` field. Same question for peer credentials, they probably don't make sense for backends (and that would keep the new `std` functions limited to the listen addresses type).
+
+### local.address == listen_address.\<name\>
+
+For `std.uid` to provide anything useful, we need a peer that a static `listen_address.<name>` has no reason to have. To enable strong typing, the `==` operator should be backed by a VRT function that checks for equivalence except for the peer. The structs behind `listen_address.<name>` could have a negative file descriptor for the peer for example.
+
+Another possible useful VRT function would be to find the corresponding `listen_address.<name>` of a `local.address` for VMODs looking for a safe pointer outliving a transaction.
 
 # Needs further discussions
 
@@ -220,3 +255,5 @@ dridi: I'm supposed to answer that in the VCL/VRT section but I haven't yet. I n
 6. phk: What happens if the VCL asks for remote.ip.uid() on a IPv4/6 socket ?
 
 dridi: Same as question 5, although with subtle differences. In both questions the syntax is wrong anyway.
+
+7. dridi: the section on `beresp.backend.ip` needs further discussion too.
