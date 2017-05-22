@@ -61,8 +61,6 @@ The benefits are the ability to reuse the same VCL when all `varnishd` instances
 
 ### String conversion
 
-_the string conversion section hasn't been discussed yet_
-
 Objects of type listen_address could be used where strings are expected and be converted to the address part of the `-a` option (that is, excluding the parameters).
 
 Example: `varnishd -a public_http=:80 -a public_https=:8443,PROXY -a admin=:1234 [...]`
