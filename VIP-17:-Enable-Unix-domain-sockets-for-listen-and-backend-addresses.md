@@ -255,3 +255,67 @@ dridi: I'm supposed to answer that in the VCL/VRT section but I haven't yet. I n
 dridi: Same as question 5, although with subtle differences. In both questions the syntax is wrong anyway.
 
 7. dridi: the section on `beresp.backend.ip` needs further discussion too.
+
+# Implementation
+
+[Pull Request 2371](https://github.com/varnishcache/varnish-cache/pull/2371) is a partial implementation of ideas from this VIP, intended to get iterations going toward support for these features in Varnish.
+
+A few proposals in the VIP are not implemented in the PR. The code has helped to give a clearer picture of how they could be done, so the rest of this section describes possible implementations more concretely.
+
+This will not cover named listen addresses, which Dridi will be working on separately.
+
+## Unix domain sockets for the CLI/admin interface (``-T`` and ``-M`` args)
+
+The ``-T`` arg will have to add the capability to define permissions on the created path, as with the ``-a`` arg, otherwise clients may not be able to connect. And as with ``-a``, the Varnish admin may choose to restrict access to limit who can connect.
+```
+-T /path/to/uds[,[user=<user>,][group=<group>,][mode=<mode>]]
+```
+So ``-T`` will need the same sub-args as ``-a`` except for the PROXY specification.
+
+In the PR, the code to interpret the ``-a`` arg and its sub-args is in ``mgt_acceptor.c``. So for ``-T``:
+
+* Pull the code to parse the sub-args out from ``mgt_acceptor.c`` into a utility function, probably in ``mgt_utils.c``.
+
+* If the ``-T`` arg begins with ``/``, then interpret it as a UDS, and call the utility function to parse the sub-args, and bind as for a UDS (mostly following what ``mgt_acceptor.c`` does). This would happen in ``mgt_cli.c``
+
+For ``-M``: If the argument begins with ``/``, use ``VSS_unix`` instead of ``VSS_resolve`` to create the VSA for UDS, and connect as before. We don't need any special handling in this case -- for example, we wouldn't need to do the checking VCC does in the PR for the ``.path`` field of a backend definition (stat the path, and check if it is a socket). If the ``-M`` arg does not exist or is not a socket, the connect will fail and Varnish will exit soon enough.
+
+## Additions to VMOD std
+
+I suggest these new functions:
+```
+BOOL std.is_unix(ENUM {LISTEN, BACKEND})
+INT std.peer_uid(ENUM {LISTEN, BACKEND})
+INT std.peer_gid(ENUM {LISTEN, BACKEND})
+STRING std.peer_user(ENUM {LISTEN, BACKEND})
+STRING std.peer_group(ENUM {LISTEN, BACKEND})
+```
+For the ENUM, choose ``LISTEN`` to ask about the ``-a`` address at which the current client request was received, and ``BACKEND`` for the backend address to which we are currently connected. ``LISTEN`` can be used in any VCL sub (by looking up the LOCAL address session attribute of ``ctx->sp``). ``BACKEND`` MUST be called in ``vcl_backend_response`` only; invoke VCL failure if not.
+
+I think that VCL authors will need ``is_unix()`` to clarify some potentially ambiguous situations that have arisen, for example the fact that variables like ``client.ip`` can be NULL (in which case they would use the new variable ``local.path`` instead). ``is_unix()`` would help VCL logic know which is which; it returns true if the address in question is a UDS (``VSA_Get_Proto() == PF_UNIX``).
+
+To implement the functions to return peer credentials:
+
+* autoconf checks if ``getpeereid`` is supported (that should cover FreeBSD, Darwin and the other *BSDs).
+
+* otherwise check if the socket option ``SO_PEERCRED`` works, the same way we check if other socket options work (covers Linux)
+
+* otherwise check if ``getpeerucred`` is supported (covers Solaris & descendants)
+
+* if none of the above, then peer credentials are not supported
+
+An internal ``#ifdef`` compat function gets uid & gid by attempting these functions in that order of preference: ``getpeereid``, ``SO_PEERCRED``, ``getpeerucred``. If called for a socket that is not UDS, or if peer credentials are not supported, then set uid & gid to -1.
+
+The ``std.*id()`` functions return that numeric value. ``std.peer_user()`` and ``std.peer_group`` return the result of ``getpwnam``/``getgrnam``, or NULL if the id resulted as -1.
+
+## -p param ``uds_path``
+
+The ``.path`` field in a backend definition unambiguously identifies the address as a Unix domain socket, we don't need the leading ``/`` to determine that. So for ``.path``, it would be possible to allow relative paths, and search for the address using a ``uds_path`` parameter.
+
+In the PR, the VSA for a backend UDS address is created in ``VRT_new_backend()``, so this is where the search could take place:
+
+* If the string in ``.path`` begins with ``/``, take that as the path for a Unix domain socket.
+
+* Otherwise, search for the path relative to each path prefix in ``uds_path``, in the order given in ``uds_path``.
+
+* Take the first such path for which: ``stat(2)`` succeeds (the path exists and is accessible), and stat tells us that the path is a socket. That will be taken as the configured backend address.
