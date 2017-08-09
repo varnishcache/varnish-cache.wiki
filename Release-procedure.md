@@ -36,8 +36,7 @@ adding such a tag does not alter the commit id, so you can use the tarball alrea
 * Add the release to www.varnish-cache.org in homepage.git.
   index.rst, docs/index.rst, releases/index.html and _template/navbar
 * Add the release to tools/0200 for automatic doc-build on homepage (ask phk)
-* Send announcement email to varnish-announce@. Email should contain link to the tarball and a link to the changelog.
-you'll need to approve the post here:  https://www.varnish-cache.org/lists/mailman/admindb/varnish-announce
+* Send announcement email to varnish-announce@. This Email should contain link to the tarball, the SHA256 of the tarball and a link to the changelog. The email needs to be approved in your mailman web interface:  https://www.varnish-cache.org/lists/mailman/admindb/varnish-announce
 
 ## Deploying packages
 
