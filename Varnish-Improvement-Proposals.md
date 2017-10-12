@@ -38,6 +38,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 19: Declare ENUM types in VCC for VMODs]]
 
+[[VIP20: Varnish ABI and packaging]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
