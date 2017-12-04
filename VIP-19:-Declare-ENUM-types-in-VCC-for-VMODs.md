@@ -1,3 +1,25 @@
+# Status: Resolved, but differently
+
+The final solution ended up slightly different than proposed, and this seems a good place to explain why.
+
+The C-language enums are not a type, they are merely labels stuck to particular numerical values, and just about the only advantage they have over #defines is that you don't have to pay attention to the values as a programmer, but can trust the compiler to pick distinct values.
+
+That is of course a tangible benefit, but one almost always needs a `enum_foo_2_string()` function for reporting, which need to enumerate all the values, and kept in sync with the enum's definition, and while the #include "tbl/bla" trick can help automate that, the economy of using C enums quickly become fata morgana.
+
+I have increasingly started to use `const char *enum_foo = "foo";` like values instead of enums, because they have the exact same performance, they don't mingle unnoticed with integers and they are self documenting.
+
+VCL ENUMs were created halfway along this path, and therefore they were defined as "const char *" pointing to a string of their label, which a strcmp(3) could compare on.
+
+What was done in c91a6cedf2dfffc84344554a206fc75f57ee6177 was to make sure that when ever a particular enum value is given to a VMOD function it will always be the same pointer, a pointer which is also available to the VMOD code in the `vcc_if.h/c` files, thereby allowing a pointer comparison to replace the strcmp(3) call.
+
+The downside of the `const char *` pattern is that it cannot be used to index arrays.
+
+The truly perfect form of an enum would be a `struct enum_bla { int number; const char *name; }` type of construct, which would could do both functions, but this would require an ISO-C ephipany and take 10-20 years.
+
+If the canonical pointers lived in an array, an integer can be produced by subtracting the base of the array from the value in question, but for now this idea is shelved here until we really need it.
+
+With respect to the bogus default values, that was simply a bug, and it is fixed now.
+
 # Synopsis
 
 Extend VCC to support declarations for ENUM types, something like this:
