@@ -36,8 +36,6 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 17: Enable Unix domain sockets for listen and backend addresses]]
 
-[[VIP 19: Declare ENUM types in VCC for VMODs]]
-
 [[VIP20: Varnish ABI and packaging]]
 
 # On Hold VIPs
@@ -49,6 +47,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 VIP5: Remote test-run reporting facility
 
 VIP10: Differentiate out "out of workspace" errors
+
+[[VIP 19: Declare ENUM types in VCC for VMODs]]
 
 # VIP page structure
 
