@@ -38,6 +38,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP20: Varnish ABI and packaging]]
 
+[[VIP21: Avoid modified Zlib]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
