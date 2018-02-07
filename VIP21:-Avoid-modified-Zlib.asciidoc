@@ -8,4 +8,4 @@ That means that the present 'testgzip' step will have to be replaced by gunzip a
 
 Since ESI is always available in varnishd, we would have to do that with all gzip'ed contents, on the off-chance that some VCL loaded later starts using ESI and I do not feel that changing ESI to a startup-enabled feature is reasonable cost.
 
-The way to get this box ticked is therefore to get our patch to zlib accepted upstream, and this has been rejected twice already I belive.
+The way to get this box ticked is therefore to get our patch to zlib accepted upstream, and this has been rejected twice already I believe.
