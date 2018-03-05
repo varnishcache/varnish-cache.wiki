@@ -136,7 +136,19 @@ Provides: varnishd(vrt) = x.y
 
 For Deb packages:
 
-- `varnishd-abi-sha1`
-- `varnishd-vrt (= x.y)`
+```
+Provides:
+ varnishd-abi-sha1
+ varnishd-vrt (= x.y)
+```
 
-This means that someone packaging VMODs as Debs or RPMs can _manually_ adjust requirements to ensure that a package upgrade doesn't occur if the 
+This means that someone packaging VMODs as Debs or RPMs can _manually_ adjust requirements to ensure that a package upgrade doesn't occur if compatibility is no longer guaranteed. For example, a VMOD relying strictly on symbols and data structures covered by the VRT version could have the following requirements:
+
+```
+Requires: varnishd(vrt) >= 6.2
+Requires: varnishd(vrt) < 7
+```
+
+Assuming that the package was originally built against a varnish package exposing `Provides: varnishd(vrt) = 6.2`.
+
+The next step to complete this VIP would be to ship an RPM `find-provides` script (and the Deb equivalent) to automatically require either strict ABI or loose VRT compatibility based on metadata found in installed VMODs. Even better, as this is currently done outside of Varnish itself and lives in `pkg-varnish-cache`, move the ABI detection in Varnish so that other downstream distributors could implement a similar mechanism for package managers that support it.
