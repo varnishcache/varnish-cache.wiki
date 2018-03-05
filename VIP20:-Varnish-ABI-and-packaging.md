@@ -125,6 +125,18 @@ There is an ongoing effort to clearly define the scope of VRT, and possibly a ne
 
 # How?
 
-TBD
+As of Varnish 6, supported Varnish packages will expose virtual provides.
 
-<!-- TODO: https://github.com/varnishcache/pkg-varnish-cache/issues/8 -->
+For RPM packages:
+
+```
+Provides: varnishd(abi) = sha1
+Provides: varnishd(vrt) = x.y
+```
+
+For Deb packages:
+
+- `varnishd-abi-sha1`
+- `varnishd-vrt (= x.y)`
+
+This means that someone packaging VMODs as Debs or RPMs can _manually_ adjust requirements to ensure that a package upgrade doesn't occur if the 
