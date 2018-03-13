@@ -130,8 +130,8 @@ As of Varnish 6, supported Varnish packages will expose virtual provides.
 For RPM packages:
 
 ```
-Provides: varnishd(abi) = sha1
-Provides: varnishd(vrt) = x.y
+Provides: varnishd(abi)(x86-64) = sha1
+Provides: varnishd(vrt)(x86-64) = x.y
 ```
 
 For Deb packages:
@@ -145,8 +145,8 @@ Provides:
 This means that someone packaging VMODs as Debs or RPMs can _manually_ adjust requirements to ensure that a package upgrade doesn't occur if compatibility is no longer guaranteed. For example, a VMOD relying strictly on symbols and data structures covered by the VRT version could have the following requirements:
 
 ```
-Requires: varnishd(vrt) >= 6.2
-Requires: varnishd(vrt) < 7
+Requires: varnishd(vrt)%{?_isa} >= 6.2
+Requires: varnishd(vrt)%{?_isa} < 7
 ```
 
 Assuming that the package was originally built against a varnish package exposing `Provides: varnishd(vrt) = 6.2`.
