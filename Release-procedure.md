@@ -19,6 +19,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update etc/devicedetect.vcl to the upstream devicedetect VCL
 * Commit this file under an "Updating devicedetect.vcl to upstream" message.
 * Update `configure.ac` with the new version number.
+* Update `cache/cache_req_fsm.c` to put the right version number in Via:
 * Update the "Via:" header in cache/cache_req_fsm.c
 * Commit these two files under a "Preparing for y.x.z release" message.
 * Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
