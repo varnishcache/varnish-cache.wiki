@@ -18,15 +18,14 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Writing a changelog that is both exact and understandable for non-devs isn't easy. Consider running the draft by #varnish-dev and get feedback.
 * Update etc/devicedetect.vcl to the upstream devicedetect VCL
 * Commit this file under an "Updating devicedetect.vcl to upstream" message.
-* Update `configure.ac` with the new version number.
-* Update `cache/cache_req_fsm.c` to put the right version number in Via:
+* Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update the "Via:" header in cache/cache_req_fsm.c
-* Commit these two files under a "Preparing for y.x.z release" message.
+* Commit these files under a "Prepare for y.x.z release" message.
 * Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
 * Push the changes, and make sure that the VTEST & Travis jobs (both source and packaging) build successfully.
 * If all jobs pass, you are ready to tag the release.
   ``git tag -a varnish-x.y.z`` with commit message "Releasing x.y.z."
-  ``git push --tags``
+  ``git push origin varnish-x.y.z`` (it is not a good idea to push with ``--tags``)
 adding such a tag does not alter the commit id, so you can use the tarball already made in jenkins.
 * Download the release tarball from the right -src job in jenkins and use that from now on.
 * Add the tarball to repo.v-c.o:
