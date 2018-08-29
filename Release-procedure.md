@@ -20,7 +20,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Commit this file under an "Updating devicedetect.vcl to upstream" message.
 * Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update the "Via:" header in cache/cache_req_fsm.c
-* Commit these files under a "Prepare for y.x.z release" message.
+* Commit these files under a "Prepare for y.x.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
 * Push the changes, and make sure that the VTEST & Travis jobs (both source and packaging) build successfully.
 * If all jobs pass, you are ready to tag the release.
