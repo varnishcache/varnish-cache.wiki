@@ -19,9 +19,10 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update etc/devicedetect.vcl to the upstream devicedetect VCL
 * Commit this file under an "Updating devicedetect.vcl to upstream" message.
 * Update `configure.ac` with the new version number and possibly the Copyright year.
+* Update lib/libvarnish/version.c copyright year
 * Update the "Via:" header in cache/cache_req_fsm.c
 * Update version of vrt.h as applicable.
-* Update the years in the 'varnishd -V' example on doc/sphinx/index.rst
+* Update the copyright years in the 'varnishd -V' example in doc/sphinx/index.rst to match reality
 * Commit these files under a "Prepare for y.x.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
 * Push the changes, and make sure that the VTEST & Travis jobs (both source and packaging) build successfully.
