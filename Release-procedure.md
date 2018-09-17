@@ -10,7 +10,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 
 ## Source release steps
 
-* All releases are cut of a branch, so we have it available should a CVE need patching.
+* All releases are cut of a branch, so we have it available should a CVE need patching. (Also needed for homepage doc-building)
 
 * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
 * Update `doc/changes.rst`, and add a new section for the new release.
@@ -21,6 +21,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update the "Via:" header in cache/cache_req_fsm.c
 * Update version of vrt.h as applicable.
+* Update the years in the 'varnishd -V' example on doc/sphinx/index.rst
 * Commit these files under a "Prepare for y.x.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
 * Push the changes, and make sure that the VTEST & Travis jobs (both source and packaging) build successfully.
