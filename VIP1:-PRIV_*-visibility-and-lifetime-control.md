@@ -37,4 +37,4 @@ See for example `shard_param_task()` https://github.com/varnishcache/varnish-cac
 
 The same technique works for `PRIV_TOP` using `VRT_priv_top()`
 
-So what is missing is per-object `PRIV_VCL` and `PRIV_CALL`, but an argument can be made that these are not required: Objcts are per-object-`PRIV_VCL` already, and `PRIV_CALL` does not really seem to make much sense with objects.
+So what is missing is per-object `PRIV_VCL` and `PRIV_CALL`, but an argument can be made that these are not required: Objects are per-object-`PRIV_VCL` already, and `PRIV_CALL` does not really seem to make much sense with objects.
