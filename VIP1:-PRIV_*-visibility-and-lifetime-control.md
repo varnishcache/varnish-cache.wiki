@@ -28,3 +28,13 @@ vmod_obj_priv_example(VRT_CTX, struct vmod_something_obj *o, struct vmod_priv *p
    // priv_all has the same visibility as priv had before
 }
 ```
+
+# Alternative Idea: Just keep using `VRT_priv_task(ctx, object)` / `VRT_priv_top(ctx, object)`
+
+Since this VIP yielded in no better alternative, at least some vmod authors have used `VRT_priv_task()` with the object pointer as the `id` parameter to programmatically get `PRIV_TASK` scope per object.
+
+See for example `shard_param_task()` https://github.com/varnishcache/varnish-cache/blob/master/lib/libvmod_directors/vmod_shard.c#L818
+
+The same technique works for `PRIV_TOP` using `VRT_priv_top()`
+
+So what is missing is per-object `PRIV_VCL` and `PRIV_CALL`, but an argument can be made that these are not required: Objcts are per-object-`PRIV_VCL` already, and `PRIV_CALL` does not really seem to make much sense with objects.
