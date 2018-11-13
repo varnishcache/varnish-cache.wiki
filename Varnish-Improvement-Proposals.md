@@ -40,6 +40,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP21: Avoid modified Zlib]]
 
+[[VIP22: include backend connection in director lookup]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
