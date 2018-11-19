@@ -1,3 +1,7 @@
+# Closed 
+
+https://github.com/varnishcache/varnish-cache/commit/dc1df48ffe9c3f5ba9bc61cf959d23f233a7a605
+
 # Synopsis
 
 Schedule the removal of `shm_reclen`, `vcl_dir` and `vmod_dir` with the appropriate major release.
