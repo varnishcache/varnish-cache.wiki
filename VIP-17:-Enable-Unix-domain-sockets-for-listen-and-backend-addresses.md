@@ -1,3 +1,7 @@
+# Closed, implemented by and large
+
+Some minor details of the implementation differ from this proposal (e.g. the peer credentials info functions went into vmod `unix` instead of `std`.
+
 # Synopsis
 
 Allow Unix Domain Sockets (UDS) as listen addresses for Varnish (`-a`, `-T` and `-M` options) and as addresses for backends. Ideally also obtain credentials of the peer process connected on a UDS, such as `uid` and `gid`, for use in VCL.
