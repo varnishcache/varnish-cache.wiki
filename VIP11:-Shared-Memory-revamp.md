@@ -1,3 +1,11 @@
+# Closed: VSC implemented, SLT WONTFIX
+
+Bugwash decision, see https://github.com/varnishcache/varnish-cache/issues/2830:
+
+* dynamic VSCs are done
+
+* dynamic SLTs would require more effort than justified by the benefit: Using a fixed tag (like `SLT_VCL_Log`) and a prefix (as `std.log` does) should be sufficient for all use cases currently on the table - and the performance benefit of dynamic SLTs would be marginal in comparison
+
 # Synopsis
 
 Remodelling of Shared Memory
