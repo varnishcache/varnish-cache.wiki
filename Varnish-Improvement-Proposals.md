@@ -22,8 +22,6 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP9: Expand VCL object support]]
 
-[[VIP11: Shared Memory revamp]]
-
 [[VIP12: vmod polymorphism (for type conversions)]]
 
 [[VIP13: VMOD versioning]]
@@ -31,10 +29,6 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 [[VIP14: *.body access]]
 
 [[VIP15: Specifying source address for outgoing sockets]]
-
-[[VIP16: Retire parameters aliases]]
-
-[[VIP 17: Enable Unix domain sockets for listen and backend addresses]]
 
 [[VIP20: Varnish ABI and packaging]]
 
@@ -51,6 +45,12 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 VIP5: Remote test-run reporting facility
 
 VIP10: Differentiate out "out of workspace" errors
+
+[[VIP11: Shared Memory revamp]]
+
+[[VIP16: Retire parameters aliases]]
+
+[[VIP 17: Enable Unix domain sockets for listen and backend addresses]]
 
 [[VIP 19: Declare ENUM types in VCC for VMODs]]
 
