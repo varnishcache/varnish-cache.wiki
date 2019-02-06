@@ -48,3 +48,22 @@ produces `vcc_if.h`:
     VCL_INT int_STRING(VRT_CTX, VCL_STRING, VCL_INT);
     VCL_INT int_TIME(VRT_CTX, VCL_TIME, VCL_INT);
 
+# Discussion
+
+(PHK 2019-02-06)
+
+Having circled back to this one, I think the optional arguments to VMOD functions does most, if not all of this, at very little extra cost and inconvenience, so I propose we retire this VIP after reconsidering the standard conversion functions.
+
+Originally the conversion functions go the prototype-prototype `TYPE std.type(STRING input, TYPE default)` in order to not having users forget to handle parsing-errors in VCL.
+
+With optional arguments, we can make the conversion functions much more functional, for instance:
+
+    TIME std.time([STRING input], [TIME fallback], [REAL real_input], [INT int_input])
+
+Present calls to std.time will work as they always did, but now you can also:
+
+Leave out the fallback, turning a parsing error into a SLT_VCL_Error failure.
+
+Pass integers or reals, with or without fallbacks (I guess for NaN or negative values ?)
+
+Obviously, if you call this std.time() in a silly way, for intance with no arguments at all, you get a SLT_VCL_Error failure. 
