@@ -95,7 +95,7 @@ Some other considerations:
 
 Rationales for these ideas:
 
-* In practice, whether to escape strings from the log is one of the hardest (most annoying) problems for formatting strings from the log for a format like JSON. Notoriously, the ``User-Agent`` header may contain double quotes, or any other manner of shlock; and many logging use cases call for extracting ``User-Agent``. IMO it would help a lot if we can tell VSL clients whether or not we know if a string in the log payload is free of such things. If we know for certain that it is (because only varnishd produced the string), then a JSON formatter only has to enclose to enclose it in double quotes.
+* In practice, whether to escape strings from the log is one of the hardest (most annoying) problems for formatting strings from the log for a format like JSON. Notoriously, the ``User-Agent`` header may contain double quotes, or any other manner of shlock; and many logging use cases call for extracting ``User-Agent``. IMO it would help a lot if we can tell VSL clients whether or not we know if a string in the log payload is free of such things. If we know for certain that it is (because only varnishd produced the string), then a JSON formatter only has to enclose it in double quotes.
 
 * Byte order issues are only relevant for one rather uncommon situation -- a binary log file is produced on one machine, and read on another machine, not necessarily with the same native byte order. Ordinarily, log contents are read and written on the same machine. So we keep the solution appropriately small -- varnishd writes log contents in native byte order, and a binary log file makes the byte order detectable.
 
