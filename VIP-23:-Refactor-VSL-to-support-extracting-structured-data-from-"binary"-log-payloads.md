@@ -74,6 +74,12 @@ The proposed refactoring would:
 
 * Think about how it affects VMOD use of logging.
 
+  * Consider making it possible for VMOD authors to define their own log meta-data, as is now possible with VSC. Vision: a VMOD defines its own log tags and data structures, and a tool like ``varnishlog -j`` will read and format the new record type as specified.
+
+  * But just for the refactoring itself, authors of VSL clients and VMODs will need some guidance for adapting to the change.
+
+  * It's worth keeping in mind that ``strlen(payload)`` will not necessarily be the length of the payload after this change (which I believe is always the case now). There won't necessarily be any null-terminated string that can be used appropriately with ``strlen()``, or any of the other ``str*()`` functions. Authors of VSL clients and VMODs should be reminded to use ``VSL_LEN()`` correctly (although the payload length may become much less relevant, since the meta-data becomes the guide).
+
 * Re-implement ``varnishlog`` default output and ``varnishncsa`` as the primary proof of concept. All of the vtc tests for the log contents should report no change at all.
 
 * Implement ``varnishlog -j`` (JSON output) on this foundation.
