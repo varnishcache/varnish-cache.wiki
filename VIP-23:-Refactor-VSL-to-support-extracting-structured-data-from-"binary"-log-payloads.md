@@ -66,6 +66,7 @@ The proposed refactoring would:
 # How?
 
 * ``varnishd`` log writes will have to be re-written just about everywhere. Some smart macros might help reduce the impact.
+  * To avoid a single "monster commit" that changes all log writes at once, the code could support an "intermediate" state that supports both the "old-style" and "new-style" VSL world at the same time. Then it can be a series of smaller commits, changing the code one SLT tag at a time.
 
 * Work out the details of the meta-data interface for VSL.
   * There should be a single "source of truth" for the SLT tags, associated meta-data and docs, from which other sources, include headers and the like are generated. Cf. ``include/tbl/vsl_tags.h``, from which we currently generate the SLT constants and ``vsl(7)`` manpage.
