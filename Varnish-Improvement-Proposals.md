@@ -36,6 +36,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP22: include backend connection in director lookup]]
 
+[[VIP 23: Refactor VSL to support extracting structured data from "binary" log payloads]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
