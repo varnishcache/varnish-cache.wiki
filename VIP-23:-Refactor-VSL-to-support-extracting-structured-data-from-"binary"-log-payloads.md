@@ -29,7 +29,7 @@ The VSL API provides meta-data about the payload contents. This is just suggesti
 
 VSL clients can then make use of this information to extract formatted and possibly structured data from the log, for example in JSON format.
 
-The "legacy" ASCII output for default ``varnishlog`` is not changed due to this refactoring.
+The "legacy" ASCII output for default ``varnishlog`` is not changed due to this refactoring. It also does not force any user-visible changes to ``varnishncsa``.
 
 # Why?
 
@@ -65,4 +65,31 @@ The proposed refactoring would:
 
 # How?
 
-**XXX** ... Outline how this VIP can be implemented
+* ``varnishd`` log writes will have to be re-written just about everywhere. Some smart macros might help reduce the impact.
+
+* Work out the details of the meta-data interface for VSL.
+  * There should be a single "source of truth" for the SLT tags, associated meta-data and docs, from which other sources, include headers and the like are generated. Cf. ``include/tbl/vsl_tags.h``, from which we currently generate the SLT constants and ``vsl(7)`` manpage.
+
+* Think about how this affects ``std.log()`` and ``std.timestamp()``.
+
+* Think about how it affects VMOD use of logging.
+
+* Re-implement ``varnishlog`` default output and ``varnishncsa`` as the primary proof of concept. All of the vtc tests for the log contents should report no change at all.
+
+* Implement ``varnishlog -j`` (JSON output) on this foundation.
+
+Some other considerations:
+
+* Add a new SLT flag, say ``UNTRUSTED`` to indicate string log contents that originate either from a client request or a backend response. This is mainly to indicate that we don't know for sure whether a log formatter will need to do additional escaping/quoting.
+
+* Add a BOM byte (inspired by UTF), so that a VSL client can detect the byte order in a binary log file.
+
+* Encapsulate all of the meta-data in a "header" for binary log files, so that clients can read them without having to know the Varnish version with which the log was produced (or be forced to use the identical version of libvarnishapi).
+
+Rationales for these ideas:
+
+* In practice, whether to escape strings from the log is one of the hardest (most annoying) problems for formatting strings from the log for a format like JSON. Notoriously, the ``User-Agent`` header may contain double quotes, or any other manner of shlock; and many logging use cases call for extracting ``User-Agent``. IMO it would help a lot if we can tell VSL clients whether or not we know if a string in the log payload is free of such things. If we know for certain that it is (because only varnishd produced the string), then a JSON formatter only has to enclose to enclose it in double quotes.
+
+* Byte order issues are only relevant for one rather uncommon situation -- a binary log file is produced on one machine, and read on another machine, not necessarily with the same native byte order. Ordinarily, log contents are read and written on the same machine. So we keep the solution appropriately small -- varnishd writes log contents in native byte order, and a binary log file makes the byte order detectable.
+
+* If binary log files have a header with the meta-data, then VSL clients reading binary log files may have a great deal of independence from the Varnish and API version with which log contents were created.
