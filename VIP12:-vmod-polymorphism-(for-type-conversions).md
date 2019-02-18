@@ -67,3 +67,9 @@ Leave out the fallback, turning a parsing error into a SLT_VCL_Error failure.
 Pass integers or reals, with or without fallbacks (I guess for NaN or negative values ?)
 
 Obviously, if you call this std.time() in a silly way, for intance with no arguments at all, you get a SLT_VCL_Error failure. 
+
+# Bugwash
+
+(2019-02-11)
+
+Consensus:  Yes we should, subject to bikesheds about argument names etc.
