@@ -24,22 +24,21 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update version of vrt.h as applicable.
 * Update the copyright years in the 'varnishd -V' example in doc/sphinx/index.rst to match reality
 * Commit these files under a "Prepare for y.x.z" message.
-* Do a complete rebuild and distcheck: ``./autogen.sh && make distcheck``
+* Do a complete rebuild and distcheck: ``./autogen.des && make distcheck``
 * Push the changes, and make sure that the VTEST & Travis jobs (both source and packaging) build successfully.
 * If all jobs pass, you are ready to tag the release.
   ``git tag -a varnish-x.y.z`` with commit message "Releasing x.y.z."
   ``git push origin varnish-x.y.z`` (it is not a good idea to push with ``--tags``)
 adding such a tag does not alter the commit id, so you can use the tarball already made in jenkins.
-* Download the release tarball from the right -src job in jenkins and use that from now on.
-* Add the tarball to repo.v-c.o:
-  ``scp varnish-x.y.z.tar.gz repo.varnish-cache.org:/srv/repo.varnish-cache.org/www/source/``
-  ssh to repo.v-c.o and do ``sha256sum varnish-x.y.z.tar.gz >> SHA256SUM`` in the source/ folder.
-* Make sure that the tarball is world readable. ``chmod 0644 varnish-x.y.z.tar.gz``
-* Make a GPG signature of SHA256SUM with the repo GPG key. Put the signature file back as SHA256SUM.gpg in the source/ folder. This is done on a different server (script in ~lkarsten) and not documented publicly.
-* Add the release to www.varnish-cache.org in homepage.git.
-  index.rst, docs/index.rst, releases/index.html and _template/navbar
+* The release tarball should have been created after the "Prepare for y.x.z" commit, this is important since it contains the commit hash visible in various places like panics or CLI banners. If that's not the case, do a complete rebuild and distcheck again on the commit that got tagged.
+* Switch to the homepage git repository, inside the ``R1/source/`` directory and copy ``varnish-x.y.z.tar.gz`` as ``varnish-x.y.z.tgz`` in the ``releases/`` directory.
+* Add the release to www.varnish-cache.org in the homepage repository:
+  * index.rst
+  * releases/index.rst
+  * releases/relx.y.z.rst
+* Create a pull request with the homepage changes for the release.
 * Add the release to tools/0200 for automatic doc-build on homepage (ask phk)
-* Send announcement email to varnish-announce@. This Email should contain link to the tarball, the SHA256 of the tarball and a link to the changelog. The email needs to be approved in your mailman web interface:  https://www.varnish-cache.org/lists/mailman/admindb/varnish-announce
+* Once merged, send announcement email to varnish-announce@. This Email should contain link to the tarball, the SHA256 of the tarball and a link to the changelog. The email needs to be approved in your mailman web interface:  https://www.varnish-cache.org/lists/mailman/admindb/varnish-announce
 
 ## Deploying packages
 
