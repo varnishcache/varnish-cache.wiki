@@ -1,0 +1,1 @@
+From: https://github.com/varnishcache/varnish-cache/pull/2869
