@@ -1,1 +1,1 @@
-From #2864
+From https://github.com/varnishcache/varnish-cache/issues/2864
