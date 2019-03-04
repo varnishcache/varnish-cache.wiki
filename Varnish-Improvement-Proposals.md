@@ -38,6 +38,14 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 23: Refactor VSL to support extracting structured data from "binary" log payloads]]
 
+[[VIP 24: Hitpass turning into hitmiss after ttl]]
+
+[[VIP 25: Hitpass/Hitmiss selection]]
+
+[[VIP 26: Varnishlog -j -> JSON output]]
+
+[[VIP 27: Inconsistent responses when VFP fails during streaming]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
