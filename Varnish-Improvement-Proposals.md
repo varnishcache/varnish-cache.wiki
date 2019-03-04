@@ -42,7 +42,7 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 
 
-[[VIP 26: Varnishlog -j -> JSON output]]
+
 
 [[VIP 27: Inconsistent responses when VFP fails during streaming]]
 
@@ -65,6 +65,8 @@ VIP10: Differentiate out "out of workspace" errors
 [[VIP 19: Declare ENUM types in VCC for VMODs]]
 
 [[VIP 25: Hitpass/Hitmiss selection]]
+
+[[VIP 26: Varnishlog -j -> JSON output]]
 
 # VIP page structure
 
