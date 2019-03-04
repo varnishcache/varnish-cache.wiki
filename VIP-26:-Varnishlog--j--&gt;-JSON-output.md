@@ -1,1 +1,1 @@
-From: https://github.com/varnishcache/varnish-cache/pull/2869
+Mistake, see VIP23
