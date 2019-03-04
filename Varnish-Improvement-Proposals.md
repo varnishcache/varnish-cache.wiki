@@ -40,7 +40,7 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 24: Hitpass turning into hitmiss after ttl]]
 
-[[VIP 25: Hitpass/Hitmiss selection]]
+
 
 [[VIP 26: Varnishlog -j -> JSON output]]
 
@@ -63,6 +63,8 @@ VIP10: Differentiate out "out of workspace" errors
 [[VIP 17: Enable Unix domain sockets for listen and backend addresses]]
 
 [[VIP 19: Declare ENUM types in VCC for VMODs]]
+
+[[VIP 25: Hitpass/Hitmiss selection]]
 
 # VIP page structure
 
