@@ -36,6 +36,7 @@ adding such a tag does not alter the commit id, so you can use the tarball alrea
   * index.rst
   * releases/index.rst
   * releases/relx.y.z.rst
+  * docs/index.rst
 * Create a pull request with the homepage changes for the release.
 * Add the release to tools/0200 for automatic doc-build on homepage (ask phk)
 * Once merged, send announcement email to varnish-announce@. This Email should contain link to the tarball, the SHA256 of the tarball and a link to the changelog. The email needs to be approved in your mailman web interface:  https://www.varnish-cache.org/lists/mailman/admindb/varnish-announce
