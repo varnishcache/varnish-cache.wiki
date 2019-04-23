@@ -17,4 +17,5 @@ Ref: https://github.com/varnishcache/varnish-cache/issues/2964
 * add a parameter `pass_prefetch` with 1MB default
 * make `pass_prefetch` adjustable from vcl as `bereq.pass_prefetch`
 * add a no-fail mode to stevedore allocations where the requester gets notified (via a CV) by the stevedore as soon as there is memory available again.
+  * add a counter for "waiting for storage" events
 * use the no-fail mode for private objects
