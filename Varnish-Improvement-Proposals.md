@@ -42,6 +42,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 25: Inconsistent responses when VFP fails during streaming]]
 
+[[VIP 26: limit private prefetch]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
