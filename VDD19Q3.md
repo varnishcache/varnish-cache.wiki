@@ -25,7 +25,7 @@ Interest by: PHK
 
 Poul-Henning wants to retire from project wrangling no later than jan 20th 2026.
 
-That gives us seven years to transition to the project, but first we need to decide what we want it to become.
+That gives us 6½ years to transition to the project, but first we need to decide what we want it to become.
 
 ## Project Resources held in escrow
 
