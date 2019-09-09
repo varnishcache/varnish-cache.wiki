@@ -2,6 +2,10 @@
 
 (Propose topics and participants here)
 
+Default1:  Close tickets
+
+Default2: Improve docs
+
 # September 25th - Meeting
 
 Suggested topics below, feel free to add more.
@@ -46,5 +50,9 @@ Interest by: PHK
 ## Varnishtest devolution evaluation
 
 Interest by: PHK
+
+# Travels/Arrivals/Hotels and other practicalities
+
+(Add yourself once you know)
 
 
