@@ -35,6 +35,12 @@ Our DNS records are legally speaking under the control of Norway
 
 Our Twitter handle has been in limbo/confusion this summer.
 
+Coverity credentials ?
+
+PackageCloud credentials ?
+
+Travis credentials ?
+
 PHK holds the deal on our (cloud-)server.
 
 Germany runs our mail-server.
