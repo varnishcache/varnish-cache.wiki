@@ -14,7 +14,7 @@ Signal your interest in topics by adding your nic/initials under the heading.
 
 ## QUIC/HTTP3 status & outlook
 
-Interest by: PHK
+Interest by: PHK, daghf
 
 1) Quick overview to bring everybody up to speed. (presentation)
 2) Possible/Viable strategies for VC. (discussion)
