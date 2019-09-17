@@ -6,6 +6,12 @@ Default1:  Close tickets
 
 Default2: Improve docs
 
+## Reason for entering vcl_backend_error
+
+Interest by: steven
+
+Add two new variables for `vcl_backend_error` `beresp.fail_code` and `beresp.fail_reason`. `fail_code` is an integer and `fail_reason` is a string representation of the error. Both of these variables can be set by a custom director. 
+
 # September 25th - Meeting
 
 Suggested topics below, feel free to add more.
