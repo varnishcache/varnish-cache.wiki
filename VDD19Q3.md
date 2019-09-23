@@ -63,6 +63,16 @@ Interest by: PHK
 
 Interest by: PHK
 
+## Supported architectures 7.x
+
+Interest by: PHK
+
+SunOS ?  Does UPLEX want to help support it ?
+
+32bit in general ?
+
+64bit RiscV ?
+
 # Travels/Arrivals/Hotels and other practicalities
 
 (Add yourself once you know)
