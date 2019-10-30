@@ -19,15 +19,21 @@ sub vcl_recv {
     } else if (req.method == "REFRESH") {
         set req.method = "GET";
         set req.lookup = "always_miss";
+    } else {
+        # chaining example
+        set req.lookup = "always_miss ignore_busy";
     }
 }
 ```
 
-[PR #2858](https://github.com/varnishcache/varnish-cache/pull/2858#issuecomment-469206639) which preceded the code currently in core code would have addressed these requirements by the option for catflap chaining in the catflap code itself. So with that implementation, vcl could look like
+[PR #2858](https://github.com/varnishcache/varnish-cache/pull/2858#issuecomment-469206639) which preceded the current implementation would have addressed these requirements by the option for catflap chaining in the catflap code itself. So with that implementation, VCL could look like
 
-```
-   vmod.always_miss();
-   vmod.ignore_busy();
+```vcl
+sub vcl_recv {
+    # catflap chaining
+    lookup.always_miss();
+    lookup.ignore_busy();
+}
 ```
 
 with each registering the previous callback and priv pointer, calling them unless it decided that it needed to provide the final result.
