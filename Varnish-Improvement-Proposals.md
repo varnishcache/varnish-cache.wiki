@@ -44,6 +44,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 26: limit private prefetch]]
 
+[[VIP 27: Move some VCL variables to the catflap facility]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
