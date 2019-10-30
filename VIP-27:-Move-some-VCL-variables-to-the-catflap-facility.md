@@ -23,7 +23,16 @@ sub vcl_recv {
 }
 ```
 
-**[@nigoroll](https://github.com/nigoroll)** has another "prior art" proposal for this and will add it to this document.
+[PR #2858](https://github.com/varnishcache/varnish-cache/pull/2858#issuecomment-469206639) which preceded the code currently in core code would have addressed these requirements by the option for catflap chaining in the catflap code itself. So with that implementation, vcl could look like
+
+```
+   vmod.always_miss();
+   vmod.ignore_busy();
+```
+
+with each registering the previous callback and priv pointer, calling them unless it decided that it needed to provide the final result.
+
+Note: there may be other aspects to consider which were not thought of when the catflap code was proposed.
 
 A new lookup modifier can be considered too: some kind of `hash_ignore_bgfetch` that ignores a busy object only when an eligible stale object is also available.
 
