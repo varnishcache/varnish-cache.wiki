@@ -13,7 +13,7 @@ Another use case is creating simple type objects, like VCL_STRING, VCL_INT, and 
 
 # How
 
-Here is a VCL snippet which compiles and works with the patch [[0](https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34)] and uses a new libvmod_types [[1](https://github.com/rezan/libvmod-types)].
+Here is a VCL snippet which compiles and works with the patch [[0](https://github.com/rezan/varnish-cache/commit/7ff5f7f124c98295b5408e27f38439b512cd204f)] and uses a new libvmod_types [[1](https://github.com/rezan/libvmod-types)].
 
 ```
 vcl 4.1;
@@ -86,17 +86,17 @@ sub vcl_deliver
 }
 ```
 
-Regarding the patch, I left the legacy global objects alone in code and syntax. __I introduced 2 new variable name scopes: req.var.* and bereq.var.*. This is completely cosmetic as these variables can still be request scoped without the (be)req.var prefix. However, the reason for adding it is to give the user some kind of indication that their variable is tied to a frontend, backend, or global scope. Otherwise I have the feeling having a bunch of un-prefixed variables throwing vcc scope errors when used incorrectly will be confusing.__
+Regarding the patch, I left the legacy global objects alone in code and syntax. ~~I introduced 2 new variable name scopes: req.var.* and bereq.var.*. This is completely cosmetic as these variables can still be request scoped without the (be)req.var prefix. However, the reason for adding it is to give the user some kind of indication that their variable is tied to a frontend, backend, or global scope. Otherwise I have the feeling having a bunch of un-prefixed variables throwing vcc scope errors when used incorrectly will be confusing.~~
 
 Discussion on the mailing list brought up the following points:
 
-__* These prefixes are too verbose, its cleaner to just have plain variables without scope prefixes.__
+~~* These prefixes are too verbose, its cleaner to just have plain variables without scope prefixes.~~
 * Without a prefix, we cannot bind variables to top_request, session, etc, scopes. We could work around this by issuing a cast like prefix when we declare the variable, ex: `new (top)variable = ...`.
 
 Also, the implementation is fairly simple because I piggybacked on the vmod/vrt priv_task implementation. Request scoped objects are basically given a shimmed struct vmod_priv. I had to jump thru a few small hoops in vcc code to get the priv->priv to cast into an actual struct that the VMOD expects. This may or may not be related to VIP#1, but it would be cleaner to move objects to something more priv like than trying to pass in an explicit struct. However, for the patch, I kept the object interface the same and made use of the previously mentioned vcc/vrt shims.
 
 The patch is enough to have the examples work and give you guys an idea of how it would work.
 
-[0] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
+[-1] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
 [0] 2019 https://github.com/rezan/varnish-cache/commit/7ff5f7f124c98295b5408e27f38439b512cd204f
 [1] https://github.com/rezan/libvmod-types
