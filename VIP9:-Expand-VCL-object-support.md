@@ -14,7 +14,7 @@ Another use case is creating simple type objects, like VCL_STRING, VCL_INT, and 
 
 # How
 
-Here is a VCL snippet which compiles and works with the patch [[0](https://github.com/rezan/varnish-cache/commit/7ff5f7f124c98295b5408e27f38439b512cd204f)] and uses a new libvmod_types [[1](https://github.com/rezan/libvmod-types)].
+Here is a VCL snippet which compiles and works with the patch [[0](https://github.com/varnishcache/varnish-cache/compare/master...rezan:req_objects)] and uses a new libvmod_types [[1](https://github.com/rezan/libvmod-types)].
 
 ```
 vcl 4.1;
@@ -100,6 +100,6 @@ The patch is enough to have the examples work and give you guys an idea of how i
 
 [-1] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
 
-[0] 2019 https://github.com/rezan/varnish-cache/commit/7ff5f7f124c98295b5408e27f38439b512cd204f
+[0] 2019 https://github.com/varnishcache/varnish-cache/compare/master...rezan:req_objects
 
 [1] https://github.com/rezan/libvmod-types
