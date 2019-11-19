@@ -58,17 +58,17 @@ sub vcl_deliver
   set resp.http.reqs = reqs.increment_get(1);
 }
 ```
+# Notes
 
-Regarding the patch, I left the legacy global objects alone in code and syntax. ~~I introduced 2 new variable name scopes: req.var.* and bereq.var.*. This is completely cosmetic as these variables can still be request scoped without the (be)req.var prefix. However, the reason for adding it is to give the user some kind of indication that their variable is tied to a frontend, backend, or global scope. Otherwise I have the feeling having a bunch of un-prefixed variables throwing vcc scope errors when used incorrectly will be confusing.~~
+This patch is by no means the final product. Rather, its meant to show how simple a request scoped object implementation can be and to start building consensus on what the final product should look like.
 
-Discussion on the mailing list brought up the following points:
+Here is a list of things that need to be done:
 
-~~* These prefixes are too verbose, its cleaner to just have plain variables without scope prefixes.~~
-* Without a prefix, we cannot bind variables to top_request, session, etc, scopes. We could work around this by issuing a cast like prefix when we declare the variable, ex: `new (top)variable = ...`.
+* Introduce a `$scope` .vcc attribute which ties an object to either global or local scope. All 'legacy' objects would default into a global scope. `vmod_types` is both global and locally scoped, so it has to use mutexes around everything. If re-implemented as local scope, it would be an extremely simple and straight forward vmod to write and support. This would make implementing all the different basic language types trivial.
 
-Also, the implementation is fairly simple because I piggybacked on the vmod/vrt priv_task implementation. Request scoped objects are basically given a shimmed struct vmod_priv. I had to jump thru a few small hoops in vcc code to get the priv->priv to cast into an actual struct that the VMOD expects. This may or may not be related to VIP#1, but it would be cleaner to move objects to something more priv like than trying to pass in an explicit struct. However, for the patch, I kept the object interface the same and made use of the previously mentioned vcc/vrt shims.
+* Iron out `priv_task` rough edges. If this were to move forward, we should introduce a special type which is made for objects and can be shared between local and global scopes. Currently there are 2 different implementations in play in this patch. Making this better could possibly include introducing breaking changes to objects.
 
-The patch is enough to have the examples work and give you guys an idea of how it would work.
+* Address uninitialized objects. Its always going to be possible to exit a sub early and leave an object uninitialized. There are ways to detect this and error out.
 
 [-1] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
 
