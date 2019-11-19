@@ -1,6 +1,6 @@
 # Synopsis
 
-Currently objects are limited to global objects which have a lifetime of the entire VCL. This VIP is to have objects which can be created during the request and their scope is limited to that request. When the request is done, the objects are destructed.
+Currently objects are limited to global objects which have a lifetime of the entire VCL. This VIP is to have objects which can be created during the request and their scope is limited to that request. When the request is done, the objects are fini'ed.
 
 Original VIP9 date: April 25, 2016
 
@@ -8,7 +8,7 @@ Updated VIP9 date: November 18, 2019
 
 # Why?
 
-By allowing VMOD objects to live in the request scope, we can easily bring in OO style typed variables to VCL. For example, integers, strings, doubles, lists, hash tables, anything and everything.
+By allowing VMOD objects to live in the request scope, we can easily bring in OO style types and high level programming constructs to VCL. For example: integers, strings, doubles, lists, hash tables, encryption, encoding, anything and everything.
 
 # How
 
@@ -64,11 +64,13 @@ This patch is by no means the final product. Rather, its meant to show how simpl
 
 Here is a list of things that need to be done:
 
-* Introduce a `$scope` .vcc attribute which ties an object to either global or local scope. All 'legacy' objects would default into a global scope. `vmod_types` is both global and locally scoped, so it has to use mutexes around everything. If re-implemented as local scope, it would be an extremely simple and straight forward vmod to write and support. This would make implementing all the different basic language types trivial.
+* Introduce a `$scope` .vcc attribute which ties an object to either `global` or `request` scope. All 'legacy' objects would default into a global scope. `vmod_types` is both global and request scoped (for the purposes of this demonstration), so it has to use mutexes around everything. If re-implemented as pure request scope, it would be an extremely simple and straight forward vmod to write and support. This would make implementing all the different basic language types and constructs trivial.
 
-* Iron out `priv_task` rough edges. If this were to move forward, we should introduce a special type which is made for objects and can be shared between local and global scopes. Currently there are 2 different implementations in play in this patch. Making this better could possibly include introducing breaking changes to objects.
+* Iron out `priv_task` rough edges. If this were to move forward, we should introduce a special struct which is made for objects and can be shared between local and global scopes. Currently there are 2 different implementations in play in this patch. Making this better could possibly include introducing breaking changes to objects.
 
 * Address uninitialized objects. Its always going to be possible to exit a sub early and leave an object uninitialized. There are ways to detect this and error out.
+
+* We can address using the top scope by using a `(top)` cast: `new (top) myvar = vmod.object()`. However, every example I try to think of where this would be useful doesn't really work in VCL. So it might make sense to drop this requirement while knowing this is technically possible if we want to revisit it in the future.
 
 [-1] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
 
