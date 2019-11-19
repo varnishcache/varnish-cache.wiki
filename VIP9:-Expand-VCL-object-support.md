@@ -19,13 +19,6 @@ vcl 4.1;
 
 import types;
 
-sub vcl_init
-{
-  //global objects, these are unchanged
-  new s = types.string("Hello!");
-  new reqs = types.integer(0);
-}
-
 sub vcl_recv
 {
   //new req scoped objects
@@ -46,16 +39,12 @@ sub vcl_backend_fetch
 
 sub vcl_deliver
 {
-  //referencing a mix of global and req scoped objects
-  set resp.http.X-s = s.value();
-  set resp.http.X-s-length = s.length();
-
+  //referencing objects
   set resp.http.X-slocal = slocal.value();
   set resp.http.X-slocal-length = slocal.length();
 
   count.increment(10);
   set resp.http.count = count.value();
-  set resp.http.reqs = reqs.increment_get(1);
 }
 ```
 # Notes
@@ -63,8 +52,6 @@ sub vcl_deliver
 This patch is by no means the final product. Rather, its meant to show how simple a request scoped object implementation can be and to start building consensus on what the final product should look like.
 
 Here is a list of things that need to be done:
-
-* Introduce a `$scope` .vcc attribute which ties an object to either `global` or `request` scope. All 'legacy' objects would default into a global scope. `vmod_types` is both global and request scoped (for the purposes of this demonstration), so it has to use mutexes around everything. If re-implemented as pure request scope, it would be an extremely simple and straight forward vmod to write and support. This would make implementing all the different basic language types and constructs trivial.
 
 * Iron out `priv_task` rough edges. If this were to move forward, we should introduce a special struct which is made for objects and can be shared between local and global scopes. Currently there are 2 different implementations in play in this patch. Making this better could possibly include introducing breaking changes to objects.
 
