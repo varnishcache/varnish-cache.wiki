@@ -70,7 +70,7 @@ Here is a list of things that need to be done:
 
 * Address uninitialized objects. Its always going to be possible to exit a sub early and leave an object uninitialized. There are ways to detect this and error out.
 
-* We can address using the top scope by using a `(top)` cast: `new (top) myvar = vmod.object()`. However, every example I try to think of where this would be useful doesn't really work in VCL. So it might make sense to drop this requirement while knowing this is technically possible if we want to revisit it in the future.
+* We can address using the top scope by using a `(top)` cast: `new (top) myvar = vmod.object()`. However, every example I try to think of where this would be useful turns out to be not actually useful. So it might make sense to drop this requirement while knowing this is technically possible if we want to revisit it in the future.
 
 [-1] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
 
