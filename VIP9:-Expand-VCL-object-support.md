@@ -59,32 +59,6 @@ sub vcl_deliver
 }
 ```
 
-A theoretical curl/http example using casting syntax:
-
-```
-import http;
-
-sub vcl_recv
-{
-  //http request #1
-  new (top) h1 = http.request();
-  h1.set_header("foo", "bar");
-  h1.set_url("POST", "http://host1/blah?ok=true");
-  h1.send();
-
-  //http request #2 (we dont read it so its async)
-  new h2 = http.request();
-  h2.set_url("GET", "http://host2/ping");
-  h2.send();
-}
-
-sub vcl_deliver
-{
-  //reference and read http request #1 and block for result
-  set resp.http.X-test-response-code = h1.get_response_code();
-}
-```
-
 Regarding the patch, I left the legacy global objects alone in code and syntax. ~~I introduced 2 new variable name scopes: req.var.* and bereq.var.*. This is completely cosmetic as these variables can still be request scoped without the (be)req.var prefix. However, the reason for adding it is to give the user some kind of indication that their variable is tied to a frontend, backend, or global scope. Otherwise I have the feeling having a bunch of un-prefixed variables throwing vcc scope errors when used incorrectly will be confusing.~~
 
 Discussion on the mailing list brought up the following points:
