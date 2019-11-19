@@ -14,7 +14,7 @@ By allowing VMOD objects to live in the request scope, we can easily bring in OO
 
 Here is a VCL snippet which compiles and works with the patch [[0](https://github.com/varnishcache/varnish-cache/compare/master...rezan:req_objects)] and uses a new libvmod_types [[1](https://github.com/rezan/libvmod-types)].
 
-```
+``` vcl
 vcl 4.1;
 
 import types;
@@ -67,7 +67,7 @@ import http;
 sub vcl_recv
 {
   //http request #1
-  new h1 = http.request();
+  new (top) h1 = http.request();
   h1.set_header("foo", "bar");
   h1.set_url("POST", "http://host1/blah?ok=true");
   h1.send();
