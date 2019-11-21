@@ -86,7 +86,7 @@ Any object constructed in a non-init VCL sub will have ``local`` scope and be us
 
 VCC will provide a pointer to ``local`` objects, but no space.
 
-To allow for efficient allocations, VCC will extend support for the ``aws`` (stack workspace): in the each VCL sub, the ``aws`` will get snapshot in the preamble and restored before each return, allowing vmods to make allocations from the ``aws`` which follow the regular stack layout.
+To allow for efficient allocations, VCC will extend support for the ``aws`` (stack workspace): in each VCL sub, the ``aws`` will get snapshot in the preamble and restored before each return, allowing vmods to make allocations from the ``aws`` which follow the regular stack layout.
 
 For failing ``aws`` allocations, vmods should fall back to the regular task workspace.
 
