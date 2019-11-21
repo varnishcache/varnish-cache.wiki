@@ -1,0 +1,134 @@
+This proposal is the outcome of collaboration between Dridi and slink, influenced by reza and others:
+
+Synopsis
+========
+
+We propose, in more detail than prior work, how vmod objects with additional scopes could be defined, implemented and managed.
+
+We also propose new vcl subroutines for object initialization and to solve the requirement to copy or move objects from the client to the backend side.
+
+Why
+===
+
+The motivation is the discussion around the introduction of native variables to VCL and the extension of object scopes (`PR #3140`_, `VIP9`_)
+
+We believe that this proposal shows ways how to achieve support for additional object scopes in a backwards compatible, safe and efficient manner.
+
+In combination with `VIP28`_ (designated vmod object methods), this is also intended as a basis for implementing variables in VCL.
+
+.. _PR #3140: https://github.com/varnishcache/varnish-cache/pull/3140
+.. _VIP9: https://github.com/varnishcache/varnish-cache/wiki/VIP9:-Expand-VCL-object-support
+.. _VIP28: https://github.com/varnishcache/varnish-cache/wiki/VIP28:-designated-vmod-object-methods
+
+How
+===
+
+Scopes
+------
+
+We propose the following scopes for vmod objects:
+
+* ``vcl`` aka global
+
+  same as the only currently available scope
+
+* ``client``
+
+  same as ``PRIV_TASK`` on the client side
+
+* ``backend``
+
+  same as ``PRIV_TASK`` on the backend side
+
+* ``top``
+
+  same as ``PRIV_TOP`` (only on the client side)
+
+* ``local``
+
+  like a local variable in C, scope is the current VCL sub
+
+New vcl initialization subs
+---------------------------
+
+We propose the following new builtin subs
+
+* ``sub vcl_top_init {}``
+
+  called once per client request at esi_level 0 before ``vcl_recv``
+
+  used for ``top`` object initialization, but not limited to it
+
+  any object constructed here will have ``top`` scope
+
+* ``sub vcl_client_init {}``
+
+  called once per client request before ``vcl_recv``
+
+  used for ``client`` object initialization, but not limited to it
+
+  any object constructed here will have ``client`` scope
+
+* ``vcl_backend_init {}``
+
+  called once per backend request halfway between the client and the backend side
+
+  here, both the ``client`` and ``backend`` scope objects are available (besides ``req`` and ``bereq``), so any copy or move operations between the client and backend side can take place.
+
+  any object constructed here will have ``backend`` scope
+
+local scope
+-----------
+
+Any object constructed in a non-init VCL sub will have ``local`` scope and be usable only within that sub (something like `VIP2`_ might allow to pass locally scoped objects down the stack).
+
+.. _`VIP2`: https://github.com/varnishcache/varnish-cache/wiki/VIP2:-VCL-typed-functions
+
+VCC will provide a pointer to ``local`` objects, but no space.
+
+To allow for efficient allocations, VCC will extend support for the ``aws`` (stack workspace): in the each VCL sub, the ``aws`` will get snapshot in the preamble and restored before each return, allowing vmods to make allocations from the ``aws`` which follow the regular stack layout.
+
+For failing ``aws`` allocations, vmods should fall back to the regular task workspace.
+
+``local`` scope vmod methods will need to ensure that any return values have at least ``PRIV_TASK`` scope as before.
+
+NULL handling
+-------------
+
+Currently, VCL loading fails if any declared objects remain uninitialized after ``vcl_init {}`` returns, unless the constructor is declared with ``NULL_OK`` in the vcc file.
+
+We suggest to extend this concept to the new subs in that a ``VRT_fail()`` error will be triggered at runtime for uninitalized ``client``/``backend``/``top``/``scoped`` objects unless the constructor is declared with ``NULL_OK``.
+
+For use with ``local`` scope, vmods are required to provide ``NULL_OK`` support.
+
+Note that ``NULL`` refers here to the object, not the value of the object. In other words, a ``NULL`` object and a method returning ``NULL`` for access to an object (as it might be the case after an ``unset``) are different things.
+
+VCC declaration
+---------------
+
+By default, ``$Object`` semantics remain unchanged for vcl scope.
+
+Vmods supporting additional scopes make a ``$Scope`` declarations in the VCC file as::
+
+        $Scope [any, vcl, top, client, backend, local, vcl_recv, vcl_deliver, ....]
+
+This is a variant of the `VIP4`_ ``$Restrict`` keyword proposal. We would also include the remaining functionality of `VIP4`_:
+
+* The default ``$Scope`` is ``any``, except for ``$Object``, where it is ``vcl``
+* ``$Method`` can be ``$Scope``\ d or ``$Restrict``\ ed to a subset of the ``$Object``\ 's ``$Scope``
+* We have no strong preference in naming, ``$Scope`` is probably a better fit
+
+.. _VIP4: https://github.com/varnishcache/varnish-cache/wiki/VIP4:-Restrict-VMOD-function-call-sites
+
+C Interface
+-----------
+
+vmod object constructors determine the scope from the ``method`` member of the ``VRT_CTX``.
+
+Macros will be provided as convenience functions, for example::
+
+        SCOPE_VCL(ctx)
+        SCOPE_CLIENT(ctx)
+        SCOPE_BACKEND(ctx)
+        SCOPE_TOP(ctx)
+        SCOPE_LOCAL(ctx)
