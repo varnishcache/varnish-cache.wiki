@@ -22,6 +22,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP9: Expand VCL object support]]
 
+[[VIP9B: Extend vmod object scopes]]
+
 [[VIP12: vmod polymorphism (for type conversions)]]
 
 [[VIP13: VMOD versioning]]
@@ -45,6 +47,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 [[VIP 26: limit private prefetch]]
 
 [[VIP 27: Move some VCL variables to the catflap facility]]
+
+[[VIP28: designated vmod object methods]]
 
 # On Hold VIPs
 
