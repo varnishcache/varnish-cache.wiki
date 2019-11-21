@@ -6,6 +6,8 @@ Original VIP9 date: April 25, 2016
 
 Updated VIP9 date: November 18, 2019
 
+See also: [VIP9B](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Extend-vmod-object-scopes)
+
 # Why?
 
 By allowing VMOD objects to live in the request scope, we can easily bring in OO style types and high level programming constructs to VCL. For example: integers, strings, doubles, lists, hash tables, encryption, encoding, anything and everything.
