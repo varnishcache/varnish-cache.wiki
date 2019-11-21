@@ -2,6 +2,8 @@
 
 Teach the VCC to conditionally refuse `$Function` or `$Method` calls.
 
+See also [VIP9B $Scope](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Extend-vmod-object-scopes)
+
 # Why?
 
 It started with the fact that VRT functions sometimes expect to be called under certain conditions but nothing really documents or enforces such conditions. These functions could at least assert that their requirements are met if that is not already the case, but this is outside of this VIP's scope.
