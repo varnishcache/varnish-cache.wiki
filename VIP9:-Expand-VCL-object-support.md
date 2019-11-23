@@ -55,11 +55,7 @@ This patch is by no means the final product. Rather, its meant to show how simpl
 
 Here is a list of things that need to be done:
 
-* Iron out `priv_task` rough edges. If this were to move forward, we should introduce a special struct which is made for objects and can be shared between local and global scopes. Currently there are 2 different implementations in play in this patch. Making this better could possibly include introducing breaking changes to objects.
-
-* Address uninitialized objects. Its always going to be possible to exit a sub early and leave an object uninitialized. There are ways to detect this and error out.
-
-* We can address using the top scope by using a `(top)` cast: `new (top) myvar = vmod.object()`. However, every example I try to think of where this would be useful turns out to be not actually useful. So it might make sense to drop this requirement while knowing this is technically possible if we want to revisit it in the future.
+* We can address using the top scope by using a `(top)` cast: `new (top) myvar = vmod.object()`. Or have the VMOD define a PRIV_TOP in its constructor and use that to re-construct across subreqs.
 
 [-1] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
 
