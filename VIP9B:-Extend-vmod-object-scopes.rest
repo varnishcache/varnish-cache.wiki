@@ -59,7 +59,7 @@ We propose the following new builtin subs
 
   used for ``top`` object initialization, but not limited to it
 
-  any object constructed here will have ``top`` scope
+  any non-local object constructed here will have ``top`` scope
 
 * ``sub vcl_client_init {}``
 
@@ -67,7 +67,7 @@ We propose the following new builtin subs
 
   used for ``client`` object initialization, but not limited to it
 
-  any object constructed here will have ``client`` scope
+  any non-local object constructed here will have ``client`` scope
 
 * ``vcl_backend_init {}``
 
@@ -75,7 +75,7 @@ We propose the following new builtin subs
 
   here, both the ``client`` and ``backend`` scope objects are available (besides ``req`` and ``bereq``), so any copy or move operations between the client and backend side can take place.
 
-  any object constructed here will have ``backend`` scope
+  any non-local object constructed here will have ``backend`` scope
 
 local scope
 -----------
@@ -91,6 +91,10 @@ To allow for efficient allocations, VCC will extend support for the ``aws`` (sta
 For failing ``aws`` allocations, vmods should fall back to the regular task workspace.
 
 ``local`` scope vmod methods will need to ensure that any return values have at least ``PRIV_TASK`` scope as before.
+
+*Edit 2019-11-23:*
+
+To clearly mark the limited scope of ``local`` objects and to support them also in the ``*_init {}`` subs, we ``local`` objects are defined by the ``local`` keyword instead of ``new``.
 
 NULL handling
 -------------
