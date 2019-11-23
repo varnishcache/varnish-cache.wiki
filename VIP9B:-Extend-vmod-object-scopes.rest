@@ -94,7 +94,7 @@ For failing ``aws`` allocations, vmods should fall back to the regular task work
 
 *Edit 2019-11-23:*
 
-To clearly mark the limited scope of ``local`` objects and to support them also in the ``*_init {}`` subs, we ``local`` objects are defined by the ``local`` keyword instead of ``new``.
+To clearly mark the limited scope of ``local`` objects and to support them also in the ``*_init {}`` subs, ``local`` objects are defined by the ``local`` keyword instead of ``new``.
 
 NULL handling
 -------------
