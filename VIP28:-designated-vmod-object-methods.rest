@@ -135,12 +135,12 @@ If we want to reach this particular goal, we have to make `vcc_expr.c` more obje
 The first step of this is to get all the type-specific knowledge out of `vcc_expr.c` and into methods hung from `vcc_type_t`.
 
 To take an example:  `vcc_expr_add()` will not know all the stuff about what you can add or subtract to/from the
-different types, it will simply call:
+different types, it will simply call::
 
-    if ((*e)->fmt->expr_add == NULL) {
-        … error handling: "You cannot add to type %s", (*e)->fmt->name); …
-    }
-    e = (*e)->fmt->expr_add(e, tl);
+  if ((*e)->fmt->expr_add == NULL) {
+      … error handling: "You cannot add to type %s", (*e)->fmt->name); …
+  }
+  e = (*e)->fmt->expr_add(e, tl);
 
 (This is an argument for doing all this work: `vcc_expr.c` will become easier to understand.  One argument against is that it will take more source lines to do the exact same thing.)
 
@@ -159,11 +159,11 @@ We initially started out with "type-driven parsing" and while this have been eli
 
 The third step is to invite VMODs into this, and here have the limitation that we cannot and will not execute code in the VMOD at compile time (Many reasons: Exporting&Supporting VCC's internal namespaces, VMOD Static Constructors and General Security).
 
-Therefore the VMOD object must communicate its abilities by exporting functions in the VMOD symbol table:
+Therefore the VMOD object must communicate its abilities by exporting functions in the VMOD symbol table::
 
-    FOOBAR .expr_iadd(FOOBAR, BACKEND)
-    FOOBAR .expr_isub(FOOBAR, BACKEND)
-    FOOBAR .expr_add(FOOBAR, FOOBAR)
+  FOOBAR .expr_iadd(FOOBAR, BACKEND)
+  FOOBAR .expr_isub(FOOBAR, BACKEND)
+  FOOBAR .expr_add(FOOBAR, FOOBAR)
 
 In FOOBAR's `struct type` we use a generic and common to all vmod-objects `expr_iadd` "meta-method" which goes hunting in the symbol table to see what it can do, and then does the VCC work to do that, emitting a `struct expr` which calls the VMODs `expr_iadd()` symbol with appropriate arguments at runtime.
 
