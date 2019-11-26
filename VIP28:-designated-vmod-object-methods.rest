@@ -1,5 +1,7 @@
 This proposal is the outcome of collaboration between Dridi and slink.
 
+See below for phk's comments.
+
 Synopsis
 ========
 
@@ -121,3 +123,54 @@ Examples
         # mydirector.add_backend(otherdirector.backend());
         # ->
         set mydirector += otherdirector;
+
+
+PHK's comments
+==============
+
+This proposal's implementation (but not its goal!) is an architectural dead-end, which will cause VMOD source compatibility issues down the road and it is therefore a bad idea, and my vote is a firm no on this implementation.
+
+If we want to reach this particular goal, we have to make `vcc_expr.c` more object oriented first.
+
+The first step of this is to get all the type-specific knowledge out of `vcc_expr.c` and into methods hung from `vcc_type_t`.
+
+To take an example:  `vcc_expr_add()` will not know all the stuff about what you can add or subtract to/from the
+different types, it will simply call:
+
+    if ((*e)->fmt->expr_add == NULL) {
+        … error handling: "You cannot add to type %s", (*e)->fmt->name); …
+    }
+    e = (*e)->fmt->expr_add(e, tl);
+
+(This is an argument for doing all this work: `vcc_expr.c` will become easier to understand.  One argument against is that it will take more source lines to do the exact same thing.)
+
+In a new sourcefile, `vcc_type_duration.c`, where `const struct type DURATION[1]` will move from `vcc_types.c`, that function `vcc_duration_expr_add()` will do the stuff currently happening in `vcc_expr_add()` as far as it pertains to
+DURATION.
+
+Similar for the rest of the "native" types.
+
+Notice that `->expr_add()` and friends is called at compile time, and manipulates `struct expr` - the same way vcc_expr.c does to day.  It is *not* called at runtime to do that actual `+=` operation, but it could stick a call to a (VRT-)function into `struct expr` if that is how to go about that operation, just line `vcc_expr.c` does today.
+
+Second step then is to change VCC so `set bla += expr` becomes a call into `vcc_expr` to evaluate `bla->fmt->expr_iadd(expr)`.  This is mostly text-processing, but there are some wrinkles, mostly relating to producing good error messages.
+
+There may be some tricky corners on the way to this point.
+
+We initially started out with "type-driven parsing" and while this have been eliminated most places, I'm not sure we're done eliminating it.  (This shows up in the final `vcc_type_t fmt` arg in many functions in `vcc_expr.c`, indicating what we would like to get back.)
+
+The third step is to invite VMODs into this, and here have the limitation that we cannot and will not execute code in the VMOD at compile time (Many reasons: Exporting&Supporting VCC's internal namespaces, VMOD Static Constructors and General Security).
+
+Therefore the VMOD object must communicate its abilities by exporting functions in the VMOD symbol table:
+
+    FOOBAR .expr_iadd(FOOBAR, BACKEND)
+    FOOBAR .expr_isub(FOOBAR, BACKEND)
+    FOOBAR .expr_add(FOOBAR, FOOBAR)
+
+In FOOBAR's `struct type` we use a generic and common to all vmod-objects `expr_iadd` "meta-method" which goes hunting in the symbol table to see what it can do, and then does the VCC work to do that, emitting a `struct expr` which calls the VMODs `expr_iadd()` symbol with appropriate arguments at runtime.
+
+Pythons `__$something__` 'magic methods' is the general inspiration here, but in the above I have used the naming convention `expr_$something`, as I'm not sure it is wise to adopt pythons `__$something__` in C-code context, but the precise naming is not important, as long as it is consistent.
+
+This is relatively much work to do, but it moves us forward, not sideways, and as we expand the repertoire we want to allow VMOD's, its simply a matter of recognizing new `.expr_$something` methods, which means that existing VMODs will be both source and binary compatible automatically.
+
+    
+
+
