@@ -48,8 +48,6 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 27: Move some VCL variables to the catflap facility]]
 
-[[VIP28: designated vmod object methods]]
-
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
@@ -67,6 +65,8 @@ VIP10: Differentiate out "out of workspace" errors
 [[VIP 17: Enable Unix domain sockets for listen and backend addresses]]
 
 [[VIP 19: Declare ENUM types in VCC for VMODs]]
+
+[[VIP28: designated vmod object methods]]
 
 # VIP page structure
 
