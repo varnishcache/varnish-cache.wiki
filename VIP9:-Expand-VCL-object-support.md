@@ -4,6 +4,8 @@ Currently objects are limited to global objects which have a lifetime of the ent
 
 Request scoped objects need no synchronization and can live safely in a request workspace.
 
+### History
+
 Original VIP9 date: April 25, 2016
 
 Updated VIP9 date: November 18, 2019
@@ -73,7 +75,7 @@ sub vcl_deliver
 
 Multiple levels of scoping are supported for `$Objects`. These requirements comes from [VIP9B](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Extend-vmod-object-scopes).
 
-## .vcc scopes
+### .vcc scopes
 
 An `$Object` can declare its supported scopes upfront in the `.vcc` file:
 
@@ -85,7 +87,7 @@ Multiple scopes can be defined on a single line.
 
 If no `$Scope` is declared, the object defaults to `vcl` scope, which is the currently supported object scope.
 
-## VCL scopes
+### VCL scopes
 
 VCL scopes are support via a qualifier keyword when using `new`. As long as the .vcc declaration allows for it, the object will now be placed in that scope. Most of the time, the the vcc compiler will be smart enough to figure out the scope based on where you define the object. Basically, there will be implicit default scopes for each sub. But in the cases where there are multiple scopes possible is where you would use this qualifier.
 
@@ -110,7 +112,7 @@ sub vcl_init
 
 If the `local` scope qualifier wasn't used, the object would default to `vcl` scope and lead to a vcc compile error since this VMOD does not support the vcl scope.
 
-## Runtime scopes
+### Runtime scopes
 
 VMOD object constructors can optionally add a `SCOPE` parameter. For example:
 
