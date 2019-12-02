@@ -12,7 +12,9 @@ See also: [VIP9B](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Exte
 
 By allowing VMOD objects to live in the request scope, we can easily bring in OO style types and high level programming constructs to VCL. For example: integers, strings, doubles, lists, hash tables, encryption, encoding, anything and everything.
 
-# How
+Note that the sole purpose of this VIP is not to bring basic types to VCL. Rather, its to allow high level constructs to live in the request scope.
+
+# VCL Example
 
 Here is a VCL snippet which compiles and works with the patch [[0](https://github.com/varnishcache/varnish-cache/compare/master...rezan:req_objects)] and uses a new libvmod_types [[1](https://github.com/rezan/libvmod-types)].
 
@@ -49,13 +51,27 @@ sub vcl_deliver
   set resp.http.count = count.value();
 }
 ```
-# Notes
 
-This patch is by no means the final product. Rather, its meant to show how simple a request scoped object implementation can be and to start building consensus on what the final product should look like.
+Another example of using an HTTP vmod in a request scope:
 
-Here is a list of things that need to be done:
+``` vcl
+vcl 4.1;
 
-* We can address using the top scope by using a `(top)` cast: `new (top) myvar = vmod.object()`. Or have the VMOD define a PRIV_TOP in its constructor and use that to re-construct across subreqs.
+import http;
+
+sub vcl_recv
+{
+  new server_ping = http.init();
+  server_ping.req_set_url("https://server.co/api/ping");
+  server_ping.req_send();
+}
+
+sub vcl_deliver
+{
+  server_ping.resp_wait();
+  set resp.http.X-ping = server_ping.resp_get_status();
+}
+```
 
 [-1] 2016 https://github.com/rezan/varnish-cache/commit/b547bd9ad2fca9db1ef17ee73b8e9b7df9950c34
 
