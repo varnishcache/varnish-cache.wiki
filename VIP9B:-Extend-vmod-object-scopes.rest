@@ -96,6 +96,10 @@ For failing ``aws`` allocations, vmods should fall back to the regular task work
 
 To clearly mark the limited scope of ``local`` objects and to support them also in the ``*_init {}`` subs, ``local`` objects are defined by the ``local`` keyword instead of ``new``.
 
+*Edit 2019-12-01:*
+
+``local`` need to be passed to the constructor, for example as a flag.
+
 NULL handling
 -------------
 
