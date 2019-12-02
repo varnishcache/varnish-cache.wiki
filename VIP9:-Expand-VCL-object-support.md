@@ -50,16 +50,6 @@ sub vcl_recv
   new count = types.integer(1);
 }
 
-sub vcl_backend_fetch
-{
-  //new bereq scoped objects
-  new sbe = types.string("berequest string v1");
-  set bereq.http.sbe = sbe.value();
-
-  sbe.set("berequest string v2");
-  set bereq.http.sbe2 = sbe.value();
-}
-
 sub vcl_deliver
 {
   //referencing objects
@@ -68,6 +58,16 @@ sub vcl_deliver
 
   count.increment(10);
   set resp.http.count = count.value();
+}
+
+sub vcl_backend_fetch
+{
+  //new bereq scoped objects
+  new sbe = types.string("berequest string v1");
+  set bereq.http.sbe = sbe.value();
+
+  sbe.set("berequest string v2");
+  set bereq.http.sbe2 = sbe.value();
 }
 ```
 
