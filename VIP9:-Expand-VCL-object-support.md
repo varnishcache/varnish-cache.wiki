@@ -1,6 +1,8 @@
 # Synopsis
 
-Currently objects are limited to global objects which have a lifetime of the entire VCL. This VIP is to have objects which can be created during the request and their scope is limited to that request. When the request is done, the objects are fini'ed. Request scoped objects need no synchronization and can live safely in a request workspace.
+Currently objects are limited to global objects which have a lifetime of the entire VCL. This VIP is to have objects which can be created during the request and their scope is limited to that request. When the request is done, the objects are fini'ed.
+
+Request scoped objects need no synchronization and can live safely in a request workspace.
 
 Original VIP9 date: April 25, 2016
 
@@ -71,7 +73,7 @@ sub vcl_deliver
 
 # Scopes
 
-Multiple levels of scoping are supported for $Objects. These requirements come from [VIP9B](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Extend-vmod-object-scopes).
+Multiple levels of scoping are supported for `$Objects`. These requirements come from [VIP9B](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Extend-vmod-object-scopes).
 
 ## .vcc scopes
 
@@ -81,7 +83,7 @@ An `$Object` can declare upfront in the `.vcc` file what scopes it supports:
 $Scope [all, vcl, top, client, backend, local]
 ```
 
-Multiple scopes can be defined on a single line. A convenience scope may exist which defines all scopes but VCL.
+Multiple scopes can be defined on a single line.
 
 If no `$Scope` is declared, the object defaults to `vcl` scope, which is the currently supported object scope.
 
