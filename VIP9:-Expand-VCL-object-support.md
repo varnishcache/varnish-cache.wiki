@@ -85,7 +85,7 @@ $Scope [all, vcl, top, client, backend, local]
 
 Multiple scopes can be defined on a single line.
 
-If no `$Scope` is declared, the object defaults to `vcl` scope, which is the currently supported object scope.
+If no `$Scope` is declared, the object defaults to `vcl` scope. This allows legacy objects to compile unchanged.
 
 ### VCL scopes
 
