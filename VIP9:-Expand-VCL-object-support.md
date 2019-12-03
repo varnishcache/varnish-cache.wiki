@@ -110,7 +110,9 @@ sub vcl_init
 }
 ```
 
-If the `local` scope qualifier wasn't used, the object would default to `vcl` scope and lead to a vcc compile error since this VMOD does not support the vcl scope.
+If the `local` scope qualifier wasn't used, the object would default to `vcl` scope.
+
+If the above VMOD does not support `vcl` scope, then `local` is the implicit default. Using a `vcl` scope qualifier would lead to a compile error. Referencing the `ping` object outside of `vcl_init` would also be a compile error.
 
 ### Runtime scopes
 
