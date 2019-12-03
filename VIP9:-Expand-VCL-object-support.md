@@ -73,7 +73,7 @@ sub vcl_backend_fetch
 
 # Scopes
 
-Multiple levels of scoping are supported for `$Objects`. These requirements comes from [VIP9B](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Extend-vmod-object-scopes).
+Multiple levels of scoping are supported for `$Objects`. These requirements come from [VIP9B](https://github.com/varnishcache/varnish-cache/wiki/VIP9B:-Extend-vmod-object-scopes).
 
 ### .vcc scopes
 
@@ -85,7 +85,7 @@ $Scope [all, vcl, top, client, backend, local]
 
 Multiple scopes can be defined on a single line.
 
-If no `$Scope` is declared, the object defaults to `vcl` scope. This allows legacy objects to compile unchanged.
+If no `$Scope` is declared, the object defaults to `vcl` scope. This allows legacy objects to compile and function unchanged.
 
 ### VCL scopes
 
