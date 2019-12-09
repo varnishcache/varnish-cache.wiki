@@ -140,3 +140,80 @@ Macros will be provided as convenience functions, for example::
         SCOPE_BACKEND(ctx)
         SCOPE_TOP(ctx)
         SCOPE_LOCAL(ctx)
+
+Examples
+========
+
+```
+# MOCKUP VCL which is intended to demo VIP9B, but also contains syntax
+# ideas from VIP28 - notice that VIP9B is viable without those, just
+# the syntax would look different, e.g.:
+#
+# esi_fallback.set(tmp.get())
+#
+# instead of
+#
+# set esi_fallback = tmp
+
+
+################################################################################
+## TOP scope example
+
+import file;	# sub vcl_top_init {}
+
+sub vcl_init {
+    new fallback = file.reader("fallback.txt");
+}
+
+sub vcl_top_init {
+    local tmp = var.string();
+
+    # constructing a string on the stack (aws) reduces workspace
+    # footprint, but tmp is really only intended as a demo here
+    set tmp = "<html>";
+    set tmp += fallback.get();
+    set tmp += "<br>Generated " + now + " for " + client.ip + "</html>";
+
+    # the var.string() getter returns the value on the workspace, construct
+    # a blob to (potentially) re-use in every esi subreq
+    new esi_fallback = var.blob();
+    set esi_fallback = tmp;
+}
+# for any initialization error, we would VRT_fail the request at this point
+# (before vcl_recv is called)
+
+sub vcl_deliver {
+    if (resp.status == 503 && req.esi_level > 0) {
+        set resp.body = esi_fallback;
+    }
+}
+
+################################################################################
+## client / backend scope example
+
+import directors;
+
+backend foo None;
+backend var None;
+
+sub vcl_client_init {
+    new shard = directors.shard();
+    shard += foo;
+    shard += bar;
+    shard.reconfigure();
+}
+
+sub vcl_recv {
+    set req.backend_hint = shard.backend(by=KEY, key=1234);
+}
+
+sub vcl_backendend_init {
+    # creates a new backend object on the backend side from the client
+    # side object
+    new beshard = shard.inherit();
+}
+
+sub vcl_backend_fetch {
+    set bereq.backend = beshard;
+}
+```
