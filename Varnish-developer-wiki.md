@@ -12,6 +12,10 @@ Welcome to the Varnish Cache wiki. It is primarily used for information for deve
 * [How to version VMODs](VMOD-versioning)
 * [Coverity static code analysis](Coverity-scans)
 
+## External resources
+* Marks HTTP cache compliance tests: https://cache-tests.fyi/
+* HTTP Testing resources: https://github.com/httpwg/wiki/wiki/HTTP-Testing-Resources
+
 
 Here is a snapshot of the old Trac wiki https://www.varnish-cache.org/trac/wiki/
 
