@@ -19,3 +19,43 @@ Ref: https://github.com/varnishcache/varnish-cache/issues/2964
 * add a no-fail mode to stevedore allocations where the requester gets notified (via a CV) by the stevedore as soon as there is memory available again.
   * add a counter for "waiting for storage" events
 * use the no-fail mode for private objects
+
+
+# Workaround
+A workaround by using pipe method has been discovered, by using the content length header in the backend response. If (in this example) it shows that the response exceeds 30GB then (by chaining through several methods) restart the request and go into pipe mode.
+
+```vcl
+vcl 4.1;
+
+import std;
+
+sub vcl_backend_response {
+    if (std.integer(beresp.http.content-length, 0) > 32212254720) {
+        std.log("DEBUG: Fail this error request, as Transient storage might be insufficient.");
+        set bereq.http.x-error-reason = "oversize";
+        return (error);
+    }
+}
+
+sub vcl_backend_error {
+    if (bereq.http.x-error-reason == "oversize") {
+        set beresp.status = 599;
+        return (deliver);
+    }
+}
+
+sub vcl_deliver {
+    if (resp.status == 599) {
+        std.log("DEBUG: restarting, backend fetch failed due to oversize");
+        set req.http.x-pipe-request = "1";
+        return (restart);
+    }
+}
+
+sub vcl_recv {
+    # If we have a restart from vcl_deliver, then we immediately go into pipe
+    if (req.http.x-pipe-request && req.restarts > 0) {
+        return(pipe);
+    }
+}
+```
