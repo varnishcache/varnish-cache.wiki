@@ -100,3 +100,6 @@ Rationales for these ideas:
 * Byte order issues are only relevant for one rather uncommon situation -- a binary log file is produced on one machine, and read on another machine, not necessarily with the same native byte order. Ordinarily, log contents are read and written on the same machine. So we keep the solution appropriately small -- varnishd writes log contents in native byte order, and a binary log file makes the byte order detectable.
 
 * If binary log files have a header with the meta-data, then VSL clients reading binary log files may have a great deal of independence from the Varnish and API version with which log contents were created.
+
+# Discussion
+* [HTTP Structured Headers](https://httpwg.org/http-extensions/draft-ietf-httpbis-header-structure.html) suggested as a design basis
