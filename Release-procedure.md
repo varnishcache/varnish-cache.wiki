@@ -27,7 +27,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update the copyright years in the 'varnishd -V' example in `doc/sphinx/index.rst` to match reality
 * Commit these files under a "Prepare for x.y.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.des && make distcheck``
-* Push the changes, and make sure that the VTEST & Travis jobs (both source and packaging) build successfully.
+* Push the changes, and make sure that the VTEST, Travis CI and Circle CI jobs (both source and packaging) build successfully.
 * If all jobs pass, you are ready to tag the release.
   ``git tag -a varnish-x.y.z`` with commit message "Releasing x.y.z."
   ``git push origin varnish-x.y.z`` (it is not a good idea to push with ``--tags``)
