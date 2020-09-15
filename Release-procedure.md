@@ -1,5 +1,11 @@
 ## Release time schedule (rough)
 
+* There are two major releases per year, around March 15th and September 15th
+* The whole months of March and September are freeze periods
+  * Nothing should be pushed directly except documentation or purely cosmetic changes
+  * Actual changes should be shelved as pull requests but may be merged for the release
+
+<!--
 * The merge window for a new release is usually around a month.
 * At the end of the merge window, the first beta release will be tagged.
 * The beta release starts a 14 day long beta period. This may be extended if the betas needed significant improvement.
@@ -7,6 +13,7 @@
 * Usually there are 2-3 betas before a release.
 
 On some occasions technology preview (tp) releases have been made. These are pre-beta and for the early adopters.
+-->
 
 ## Source release steps
 
