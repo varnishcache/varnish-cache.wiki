@@ -16,7 +16,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update `doc/changes.rst`, and add a new section for the new release.
 * Run ``rst2html --halt=2 changes.rst >> /dev/null`` to detect syntax errors before commiting. (they will fail make distcheck)
 * Writing a changelog that is both exact and understandable for non-devs isn't easy. Consider running the draft by #varnish-dev and get feedback.
-* Update etc/devicedetect.vcl to the upstream devicedetect VCL
+* Update etc/devicedetect.vcl to the upstream [devicedetect](https://github.com/varnishcache/varnish-devicedetect) VCL
 * Commit this file under an "Updating devicedetect.vcl to upstream" message.
 * Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update lib/libvarnish/version.c copyright year
