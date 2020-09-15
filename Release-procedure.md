@@ -4,6 +4,8 @@
 * The whole months of March and September are freeze periods
   * Nothing should be pushed directly except documentation or purely cosmetic changes
   * Actual changes should be shelved as pull requests but may be merged for the release
+* At the end of a freeze period we put the version back to trunk on the master branch
+  * We can kick off trunk release notes right away: `git cherry-pick b2f5cf3c1d75f5ab72df40de87c0ddbab6639a35` (with a minor conflict to solve)
 
 <!--
 * The merge window for a new release is usually around a month.
