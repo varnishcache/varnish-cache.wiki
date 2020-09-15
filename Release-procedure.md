@@ -1,6 +1,6 @@
 ## Release time schedule (rough)
 
-* There are two major releases per year, around March 15th and September 15th
+* There are two major (x.y.0) releases per year, around March 15th and September 15th
 * The whole months of March and September are freeze periods
   * Nothing should be pushed directly except documentation or purely cosmetic changes
   * Actual changes should be shelved as pull requests but may be merged for the release
