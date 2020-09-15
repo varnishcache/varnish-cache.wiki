@@ -10,7 +10,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 
 ## Source release steps
 
-* All releases are cut of a branch, so we have it available should a CVE need patching. (Also needed for homepage doc-building)
+* All x.y.0 releases at tagged on the master branch. We branch x.y off that tag, so we have it available should a CVE or VSV need patching. (Also needed for homepage doc-building)
 
 * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
 * Update `doc/changes.rst`, and add a new section for the new release.
