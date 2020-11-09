@@ -20,8 +20,12 @@ Ref: https://github.com/varnishcache/varnish-cache/issues/2964
   * add a counter for "waiting for storage" events
 * use the no-fail mode for private objects
 
+# Parameter considerations
+
+The idea of a `pass_maxchunksize` parameter came up during discussions because the current default value for `fetch_maxchunksize` (0.25G) would make this feature useless out of the box. It shouldn't be needed if `pass_prefetch` takes precedence.
 
 # Workaround
+
 A workaround by using pipe method has been discovered, by using the content length header in the backend response. If (in this example) it shows that the response exceeds 30GB then (by chaining through several methods) restart the request and go into pipe mode.
 
 ```vcl
