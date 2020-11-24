@@ -50,6 +50,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP29: VCL labels and backend.list ( r option etc.)]]
 
+[[VIP30: Plumbing: vcl_raw() and vcl_pipe()]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
