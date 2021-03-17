@@ -17,16 +17,21 @@
 On some occasions technology preview (tp) releases have been made. These are pre-beta and for the early adopters.
 -->
 
-## Source release steps
+## Preparing the documentation
 
-* All x.y.0 releases at tagged on the master branch. We branch x.y off that tag, so we have it available should a CVE or VSV need patching. (Also needed for homepage doc-building)
+This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-CURRENT.rst and doc/sphinx/whats-new/upgrading-CURRENT.rst files are already updated for the next release in trunk, using -CURRENT as the placeholder for references to what will become the next release.
 
+## x.y.0 Source release steps
+
+* All x.y.0 releases are branched out from trunk to a branch called 'x.y'. All release preparation is done on that branch. The release itself will be tagged on that branch.
+  * ``git checkout -b x.y``
 * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
-* Update `doc/changes.rst`, and add a new section for the new release.
+* Update `doc/changes.rst`, and change 'CURRENT' to the new release number.
   * Run ``rst2html --halt=2 changes.rst >> /dev/null`` to detect syntax errors before commiting. (they will fail make distcheck)
-  * Writing a changelog that is both exact and understandable for non-devs isn't easy. Consider running the draft by #varnish-dev and get feedback.
-* For x.y.0 releases, check that `doc/sphinx/whats-new/changes-x.y.rst` and `doc/sphinx/whats-new/upgrading-x.y.rst` are present and complete.
-  * Also check that neither `doc/sphinx/whats-new/changes-trunk.rst` nor `doc/sphinx/whats-new/upgrading-trunk.rst` are present.
+* Edit doc/sphinx/whats-new/changes-CURRENT.rst and doc/sphinx/whats-new/upgrading-CURRENT.rst
+  * Rename the files to the correct *-x.y.rst names for the new version.
+  * Edit the files changing any -CURRENT references to -x.y references
+  * Edit doc/sphins/whats-new/index.rst -CURRENT references to -x.y references
 * Update etc/devicedetect.vcl to the upstream [devicedetect](https://github.com/varnishcache/varnish-devicedetect) VCL
 * Commit this file under an "Updating devicedetect.vcl to upstream" message.
 * Update `configure.ac` with the new version number and possibly the Copyright year.
@@ -36,12 +41,18 @@ On some occasions technology preview (tp) releases have been made. These are pre
 * Update the copyright years in the 'varnishd -V' example in `doc/sphinx/index.rst` to match reality
 * Commit these files under a "Prepare for x.y.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.des && make distcheck``
-* Push the changes, and make sure that the VTEST, Travis CI and Circle CI jobs (both source and packaging) build successfully.
-* If all jobs pass, you are ready to tag the release.
-  ``git tag -a varnish-x.y.z`` with commit message "Releasing x.y.z."
-  ``git push origin varnish-x.y.z`` (it is not a good idea to push with ``--tags``)
-adding such a tag does not alter the commit id, so you can use the tarball already made in jenkins.
-* The release tarball should have been created after the "Prepare for x.y.z" commit, this is important since it contains the commit hash visible in various places like panics or CLI banners. If that's not the case, do a complete rebuild and distcheck again on the commit that got tagged.
+  * The resulting varnish-x.y.z.tar.gz tarball is the release
+* Tag the release
+  * ``git tag -a -m "Releasing x.y.z" varnish-x.y.z HEAD``
+* Create a merge commit with the release changes, bringing all the release changes back into trunk, everything except the version change in configure.ac. This puts the release tag back into the trunk timeline, making it visible for git queries for what releases contain a given commit.
+  * ``git checkout master``
+  * ``git merge --no-ff --no-commit --edit varnish-x.y.z``
+  * Edit configure.ac setting the version back to trunk
+  * ``git commit``
+* Push the release branch and release tag to the repository
+  * ``git push -u origin x.y:x.y``
+  * ``git push origin varnish-x.y.z``
+* Push the trunk changes to the repository
 * Switch to the homepage git repository, inside the ``R1/source/`` directory and copy ``varnish-x.y.z.tar.gz`` as ``varnish-x.y.z.tgz`` in the ``releases/`` directory.
 * Add the release to www.varnish-cache.org in the homepage repository:
   * index.rst
