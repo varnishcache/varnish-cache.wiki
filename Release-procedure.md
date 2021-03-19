@@ -19,7 +19,7 @@ On some occasions technology preview (tp) releases have been made. These are pre
 
 ## Preparing the documentation
 
-This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-CURRENT.rst and doc/sphinx/whats-new/upgrading-CURRENT.rst files are already updated for the next release in trunk, using -CURRENT as the placeholder for references to what will become the next release.
+This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-trunk.rst and doc/sphinx/whats-new/upgrading-trunk.rst files are already updated for the next release in trunk, using -CURRENT as the placeholder for references to what will become the next release.
 
 ## x.y.0 Source release steps
 
