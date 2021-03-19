@@ -41,3 +41,43 @@ $Restrict synth
 $Function VOID html(STRING file = "/usr/share/vmod-mtstatus/page.html")
 $Restrict synth backend_error
 ```
+
+# Function arguments
+
+Some VCL symbols have a scope restriction and the compiler performs those checks when those symbols are passed to a VMOD:
+
+```vcl
+# $Module debug
+# $Function VOID sethdr(HEADER, STRING)
+
+sub vcl_deliver {
+        # the direct symbol case
+        debug.sethdr(resp.http.foo, "bar");
+}
+```
+
+Such checks are typically inapplicable when values come from VMODs:
+
+```vcl
+# $Module strawman
+# $Function HEADER get_incompatible_header()
+
+sub vcl_deliver {
+        # the indirect vmod case
+        debug.sethdr(strawman.get_incompatible_header(), "this will panic: VRT_selecthttp 'where' invalid");
+}
+```
+
+One notable exception to the rule above is the `SUB` type. When a subroutine is currently passed as VMOD function or object method argument, the compiler does not verify that the scope is compatible to enable dynamic calls.
+
+We could enforce compiler checks in both cases by creating a VCC signature to disable those checks:
+
+```
+$Module dispatcher
+$Function register(STRING hostname, &SUB subroutine)
+
+$Module looper
+$Function foreach(SUB subroutine)
+```
+
+A scope type would gain a compiler check enforcement even in the indirect VMOD case, and a VMOD would have to explicitly signal with the `&` symbol that the argument may be used from a different call site.
