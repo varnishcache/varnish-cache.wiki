@@ -26,9 +26,9 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
 * All x.y.0 releases are branched out from trunk to a branch called 'x.y'. All release preparation is done on that branch. The release itself will be tagged on that branch.
   * ``git checkout -b x.y``
 * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
-* Update `doc/changes.rst`, and change 'CURRENT' to the new release number.
+* Update `doc/changes.rst`, and change 'NEXT_RELEASE' to the new release number.
   * Run ``rst2html --halt=2 changes.rst >> /dev/null`` to detect syntax errors before commiting. (they will fail make distcheck)
-* Edit doc/sphinx/whats-new/changes-CURRENT.rst and doc/sphinx/whats-new/upgrading-CURRENT.rst
+* Edit doc/sphinx/whats-new/changes-trunk.rst and doc/sphinx/whats-new/upgrading-trunk.rst
   * Rename the files to the correct *-x.y.rst names for the new version.
   * Edit the files changing any -CURRENT references to -x.y references
   * Edit doc/sphins/whats-new/index.rst -CURRENT references to -x.y references
