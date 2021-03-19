@@ -65,26 +65,37 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
 
 ## Deploying packages
 
-We currently make official packages for 64bit EL6 and EL7, as well as a set of Ubuntu and Debian releases.
+Packages are built using Circle-CI, with the help of the scripts in https://github.com/varnishcache/pkg-varnish-cache. A branch is created in the pkg-varnish-cache repository to keep a snapshot of the build scripts as they were at the time of release.
 
-The packaging scripts and shell scripts to do the builds are all in https://github.com/varnishcache/pkg-varnish-cache/ . Builds are done using mock on el6/el7 and under sbuild for Ubuntu/Debian builds. Release builds are normally built using a few jobs on VS' Jenkins server: https://jenkins.varnish-cache.org/
+* In pkg-varnish-cache
+```
+$ git checkout master
+$ git checkout -b x.y
+$ git push -u origin x.y
+```
 
-Any intermediate or development builds should be done using the same scripts in the terminal on a development machine.
+The release branch is set to use this branch of pkg-varnish-cache by default.
 
-Prerequisite: Tarball of new release must be on https://repo.varnish-cache.org/source/ including listed in SHA256SUM with a valid signature.
+* In varnish-cache release branch x.y edit and commit `.circleci/config.yml`, changing the `pkg-commit` parameter to `x.y`
 
-Build jobs are:
-* https://jenkins.varnish-software.com/job/VC45-rpm-el6/
-* https://jenkins.varnish-software.com/job/VC45-rpm-el7/
-* https://jenkins.varnish-software.com/job/VC45-deb/
+The trunk build script's `commit` workflow is removed, and the `nightly` workflow becomes the new `commit` workflow.
 
-They need parameters to run builds, primarily RELEASENUMBER (ie. 4.0.3 or 4.1.2). RPM jobs also need RPMRELEASE, which is the x in 4.0.3-x. We don't keep package changelogs. DEBVERSION is currently asked for, but not used.
+* In varnish-cache release branch x.y edit and commit `.circleci/config.yml` the following:
+  * Remove the `commit` workflow entirely
+  * Remove the `triggers` section from the `nightly` workflow
+  * Rename the `nightly` workflow to `commit`
 
-If the packages does not build, clone the pkg-varnish-cache repo and figure out why in a terminal. Life is short, don't spend time clicking "build now".
+Release package builds are invoked by doing a custom workflow start using Circle-CI's REST interface. Some additional parameters need to be set for the package build:
 
-When the packages have been built, it is time to run the deploy jobs. These will get the artifacts built by the previous jobs, sign them and upload to https://packagecloud.io/varnishcache/
+* dist-url: URL pointing to the release tarball to use for the package building. Without this, a local distribution tarball is built as part of the workflow.
+* dist-url-sha256: SHA256-sum of the tarball to use for validating the download performed during package building.
 
-* https://jenkins.varnish-software.com/job/VC45-deb-packagecloud-{distrocode}/
-* https://jenkins.varnish-software.com/job/VC45-rpm-packagecloud-{distrocode}/
+When using the `jay` Circle-CI REST utility, the package build may be initiated with this command:
+
+`jay.sh -o varnishcache -r varnish-cache -b <x.y> -p dist-url:<http://varnish-cache.org/_downloads/varnish-x.y.tgz> -p dist-url-sha256:<SHA-sum>`
+
+This produces a link to the workflow in Circle-CI, where when finished the packages can be downloaded as an artifact.
+
+These packages are the uploaded to packagecloud.
 
 All done!
