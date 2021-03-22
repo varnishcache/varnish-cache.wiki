@@ -90,7 +90,7 @@ Release package builds are started by triggering a custom workflow using Circle-
 * dist-url: URL pointing to the release tarball to use for the package building. Without this, a local distribution tarball is built as part of the workflow.
 * dist-url-sha256: SHA256-sum of the tarball to use for validating the download performed during package building.
 
-When using the `jay` Circle-CI REST utility, the package build may be initiated with this command:
+When using the `jay` Circle-CI REST utility (a Varnish Software internal utility), the package build may be initiated with this command:
 
 `jay.sh -o varnishcache -r varnish-cache -b <x.y> -p dist-url:<http://varnish-cache.org/_downloads/varnish-x.y.tgz> -p dist-url-sha256:<SHA-sum>`
 
