@@ -85,7 +85,7 @@ The trunk build script's `commit` workflow is removed, and the `nightly` workflo
   * Remove the `triggers` section from the `nightly` workflow
   * Rename the `nightly` workflow to `commit`
 
-Release package builds are invoked by doing a custom workflow start using Circle-CI's REST interface. Some additional parameters need to be set for the package build:
+Release package builds are started by triggering a custom workflow using Circle-CI's REST interface. Some additional parameters need to be set for the package build:
 
 * dist-url: URL pointing to the release tarball to use for the package building. Without this, a local distribution tarball is built as part of the workflow.
 * dist-url-sha256: SHA256-sum of the tarball to use for validating the download performed during package building.
