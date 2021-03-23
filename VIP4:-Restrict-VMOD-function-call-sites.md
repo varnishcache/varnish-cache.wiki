@@ -60,11 +60,11 @@ Such checks are typically inapplicable when values come from VMODs:
 
 ```vcl
 # $Module strawman
-# $Function HEADER get_incompatible_header()
+# $Function HEADER get_unchecked_header()
 
 sub vcl_deliver {
         # the indirect vmod case
-        debug.sethdr(strawman.get_incompatible_header(), "this will panic: VRT_selecthttp 'where' invalid");
+        debug.sethdr(strawman.get_unchecked_header(), "this might panic: VRT_selecthttp 'where' invalid");
 }
 ```
 
