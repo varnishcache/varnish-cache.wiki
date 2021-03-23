@@ -81,3 +81,5 @@ $Function foreach(SUB subroutine)
 ```
 
 A scope type would gain a compiler check enforcement even in the indirect VMOD case, and a VMOD would have to explicitly signal with the `&` symbol that the argument may be used from a different call site.
+
+In other words, asking for a scoped `TYPE` means that the VMOD expects the argument to be safe at the call site, which means that it has to come from a literal symbol since an expression would otherwise lose that information. On the other hand asking for a scoped `&TYPE` implies that the VMOD is responsible for runtime checks, since compiler checks will not happen.
