@@ -52,6 +52,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP30: Plumbing: vcl_raw() and vcl_pipe()]]
 
+[[VIP31: Backend connection queue]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
