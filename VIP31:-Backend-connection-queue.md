@@ -16,7 +16,7 @@ A transaction trying to acquire a connection when the backend is already saturat
 
 New global parameters are needed to define a default queue limit and timeout:
 
-- `backend_wait_timeout` (defaults to `3.5`, same as `connect_timeout`)
+- `backend_wait_timeout` (defaults to `0`, meaning no timeout)
 - `backend_wait_limit` (defaults to `0`, meaning no queuing)
 
 The default values don't change the current `max_connections` behavior. The parameter names were inspired by the existing `backend_idle_timeout` also related directly to backend connection management.
