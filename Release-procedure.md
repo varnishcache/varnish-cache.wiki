@@ -23,24 +23,32 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
 
 ## x.y.0 Source release steps
 
+* Start on a clean checkout of the master branch
+  * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
+* Update `etc/devicedetect.vcl` to the upstream [devicedetect](https://github.com/varnishcache/varnish-devicedetect) VCL
+* Commit this file under an "Updating devicedetect.vcl to upstream" message and push it.
 * All x.y.0 releases are branched out from trunk to a branch called 'x.y'. All release preparation is done on that branch. The release itself will be tagged on that branch.
   * ``git checkout -b x.y``
-* If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
+* Immediately push the 'x.y' branch while it is on the same commit as the master branch, it will serve as the base branch of a pull request.
+  * ``git push --set-upstream origin x.y``
 * Update `doc/changes.rst`, and change 'NEXT_RELEASE' to the new release number.
   * Run ``rst2html --halt=2 changes.rst >> /dev/null`` to detect syntax errors before commiting. (they will fail make distcheck)
-* Edit doc/sphinx/whats-new/changes-trunk.rst and doc/sphinx/whats-new/upgrading-trunk.rst
+* Edit `doc/sphinx/whats-new/changes-trunk.rst` and `doc/sphinx/whats-new/upgrading-trunk.rst`
   * Rename the files to the correct *-x.y.rst names for the new version.
   * Edit the files changing any -CURRENT references to -x.y references
   * Edit doc/sphins/whats-new/index.rst -CURRENT references to -x.y references
-* Update etc/devicedetect.vcl to the upstream [devicedetect](https://github.com/varnishcache/varnish-devicedetect) VCL
-* Commit this file under an "Updating devicedetect.vcl to upstream" message.
 * Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update `lib/libvarnish/version.c` copyright year
-* Update the "Via:" header in `cache/cache_req_fsm.c`
-* Update version of `vrt.h` as applicable.
+* Update the "Via:" header in `bin/varnishd/cache/cache_req_fsm.c`
+* Update version of `include/vrt.h` as applicable.
 * Update the copyright years in the 'varnishd -V' example in `doc/sphinx/index.rst` to match reality
 * Commit these files under a "Prepare for x.y.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.des && make distcheck``
+  * The resulting varnish-x.y.z.tar.gz tarball is the release
+* Create a draft pull request for the 7.0 branch
+  * Once the pull request is approved and merged, update your local copy: ``git pull --rebase``
+  * The release commit may have a different hash at this point
+* Do a complete rebuild and distcheck, again: ``./autogen.des && make distcheck``
   * The resulting varnish-x.y.z.tar.gz tarball is the release
 * Tag the release
   * ``git tag -a -m "Releasing x.y.z" varnish-x.y.z HEAD``
