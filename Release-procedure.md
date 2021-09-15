@@ -23,10 +23,15 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
 
 ## x.y.0 Source release steps
 
+### Pre-release changes
+
 * Start on a clean checkout of the master branch
   * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
 * Update `etc/devicedetect.vcl` to the upstream [devicedetect](https://github.com/varnishcache/varnish-devicedetect) VCL
 * Commit this file under an "Updating devicedetect.vcl to upstream" message and push it.
+
+### Performing the release
+
 * All x.y.0 releases are branched out from trunk to a branch called 'x.y'. All release preparation is done on that branch. The release itself will be tagged on that branch.
   * ``git checkout -b x.y``
 * Immediately push the 'x.y' branch while it is on the same commit as the master branch, it will serve as the base branch of a pull request.
@@ -52,6 +57,9 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
   * The resulting varnish-x.y.z.tar.gz tarball is the release
 * Tag the release
   * ``git tag -a -m "Releasing x.y.z" varnish-x.y.z HEAD``
+
+### Adding the x.y.z release to trunk's git history
+
 * Create a merge commit with the release changes, bringing all the release changes back into trunk, everything except the version change in configure.ac. This puts the release tag back into the trunk timeline, making it visible for git queries for what releases contain a given commit.
   * ``git checkout master``
   * ``git merge --no-ff --no-commit --edit varnish-x.y.z``
@@ -59,6 +67,9 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
   * ``git commit``
 * Push the master branch and release tag to the repository:
   * `git push origin master varnish-x.y.z`
+
+### Update the homepage
+
 * Switch to the homepage git repository, inside the ``R1/source/`` directory and copy ``varnish-x.y.z.tar.gz`` as ``varnish-x.y.z.tgz`` in the ``releases/`` directory.
 * Add the release to www.varnish-cache.org in the homepage repository:
   * index.rst
