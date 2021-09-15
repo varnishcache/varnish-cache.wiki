@@ -76,6 +76,7 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
   * releases/index.rst
   * releases/relx.y.z.rst
   * docs/index.rst
+  * _templates/navigation.html
 * Create a pull request with the homepage changes for the release.
 * Add the release to tools/0200 for automatic doc-build on homepage (ask phk)
 * Once merged, send announcement email to varnish-announce@. This Email should contain link to the tarball, the SHA256 of the tarball and a link to the changelog. The email needs to be approved in your mailman web interface:  https://www.varnish-cache.org/lists/mailman/admindb/varnish-announce
