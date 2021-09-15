@@ -45,7 +45,7 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
 * Commit these files under a "Prepare for x.y.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.des && make distcheck``
   * The resulting varnish-x.y.z.tar.gz tarball is the release
-* Create a draft pull request for the 7.0 branch
+* Create a pull request for the 7.0 branch
   * Once the pull request is approved and merged, update your local copy: ``git pull --rebase``
   * The release commit may have a different hash at this point
 * Do a complete rebuild and distcheck, again: ``./autogen.des && make distcheck``
