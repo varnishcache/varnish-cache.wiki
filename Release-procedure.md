@@ -57,10 +57,8 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
   * ``git merge --no-ff --no-commit --edit varnish-x.y.z``
   * Edit configure.ac setting the version back to trunk
   * ``git commit``
-* Push the release branch and release tag to the repository
-  * ``git push -u origin x.y:x.y``
-  * ``git push origin varnish-x.y.z``
-* Push the trunk changes to the repository
+* Push the master branch and release tag to the repository:
+  * `git push origin master varnish-x.y.z`
 * Switch to the homepage git repository, inside the ``R1/source/`` directory and copy ``varnish-x.y.z.tar.gz`` as ``varnish-x.y.z.tgz`` in the ``releases/`` directory.
 * Add the release to www.varnish-cache.org in the homepage repository:
   * index.rst
