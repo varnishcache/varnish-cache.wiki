@@ -54,6 +54,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP31: Backend connection queue]]
 
+[[VIP32: VSL-API and Unset headers]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
