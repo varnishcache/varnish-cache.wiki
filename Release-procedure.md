@@ -36,12 +36,12 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
   * ``git checkout -b x.y``
 * Immediately push the 'x.y' branch while it is on the same commit as the master branch, it will serve as the base branch of a pull request.
   * ``git push --set-upstream origin x.y``
-* Update `doc/changes.rst`, and change 'NEXT_RELEASE' to the new release number.
-  * Run ``rst2html --halt=2 changes.rst >> /dev/null`` to detect syntax errors before commiting. (they will fail make distcheck)
+* Update `doc/changes.rst`, and change 'NEXT' to the new x.y.0 release number.
+  * Run ``rst2html --halt=2 doc/changes.rst >> /dev/null`` to detect syntax errors before committing. (they will fail make distcheck)
 * Edit `doc/sphinx/whats-new/changes-trunk.rst` and `doc/sphinx/whats-new/upgrading-trunk.rst`
   * Rename the files to the correct *-x.y.rst names for the new version.
-  * Edit the files changing any -CURRENT references to -x.y references
-  * Edit doc/sphins/whats-new/index.rst -CURRENT references to -x.y references
+  * Edit the files changing any `$NEXT_RELEASE` or `CURRENT` references to `x.y` references
+  * Edit doc/sphins/whats-new/index.rst `trunk`, `$NEXT_RELEASE` or `CURRENT` references to `x.y` references
 * Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update `lib/libvarnish/version.c` copyright year
 * Update the "Via:" header in `bin/varnishd/cache/cache_req_fsm.c`
