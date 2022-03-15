@@ -49,7 +49,6 @@ This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-tru
 * Update the copyright years in the 'varnishd -V' example in `doc/sphinx/index.rst` to match reality
 * Commit these files under a "Prepare for x.y.z" message.
 * Do a complete rebuild and distcheck: ``./autogen.des && make distcheck``
-  * The resulting varnish-x.y.z.tar.gz tarball is the release
 * Create a pull request for the 7.0 branch
   * Once the pull request is approved and merged, update your local copy: ``git pull --rebase``
   * The release commit may have a different hash at this point
