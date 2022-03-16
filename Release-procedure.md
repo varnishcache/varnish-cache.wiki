@@ -1,71 +1,136 @@
 ## Release time schedule (rough)
 
-* There are two major (x.y.0) releases per year, around March 15th and September 15th
+* There are two types of releases
+  * *Major releases* with a version x.y.0
+  * *Regular releases* with a version x.y.z where z is greater than zero
+* There are two major releases per year, around March 15th and September 15th
 * The whole months of March and September are freeze periods
   * Nothing should be pushed directly except documentation or purely cosmetic changes
   * Actual changes should be shelved as pull requests but may be merged for the release
-* At the end of a freeze period we put the version back to trunk on the master branch
-  * We can kick off trunk release notes right away: `git cherry-pick b2f5cf3c1d75f5ab72df40de87c0ddbab6639a35` (with a minor conflict to solve)
 
-<!--
-* The merge window for a new release is usually around a month.
-* At the end of the merge window, the first beta release will be tagged.
-* The beta release starts a 14 day long beta period. This may be extended if the betas needed significant improvement.
-* Minor (forgotten) patches may be added early on in the beta period. No code changes towards the end of the period.
-* Usually there are 2-3 betas before a release.
+## Prep work
 
-On some occasions technology preview (tp) releases have been made. These are pre-beta and for the early adopters.
--->
+Before starting the release process, some updates are needed, mostly in the documentation.
 
-## Preparing the documentation
+### Release notes (major release only)
 
-This document assumes that the doc/changes.rst, doc/sphinx/whats-new/changes-trunk.rst and doc/sphinx/whats-new/upgrading-trunk.rst files are already updated for the next release in trunk, using -CURRENT as the placeholder for references to what will become the next release.
+Release notes are split in two documents, one listing changes and one explaining the actions needed to upgrade. These documents must be completed before the release day, and can be conveniently be started from a template:
 
-## x.y.0 Source release steps
+```bash
+git cherry-pick b2f5cf3c1d75f5ab72df40de87c0ddbab6639a35
+```
 
-### Pre-release changes
+This cherry-pick creates the following files:
 
-* Start on a clean checkout of the master branch
-  * If you use multiple git checkouts, make sure you do a ``git pull`` initially so you don't miss any commits pushed elsewhere.
-* Update `etc/devicedetect.vcl` to the upstream [devicedetect](https://github.com/varnishcache/varnish-devicedetect) VCL
-* Commit this file under an "Updating devicedetect.vcl to upstream" message and push it.
+- `doc/sphinx/whats-new/changes-trunk.rst`
+- `doc/sphinx/whats-new/upgrading-trunk.rst`
 
-### Performing the release
+They will later be referred to as just `changes-trunk.rst` and `upgrading-trunk.rst`. In this process `doc/sphinx/whats-new/index.rst` (later referred to as just `index.rst`) is updated with a minor conflict to solve.
 
-* All x.y.0 releases are branched out from trunk to a branch called 'x.y'. All release preparation is done on that branch. The release itself will be tagged on that branch.
-  * ``git checkout -b x.y``
-* Immediately push the 'x.y' branch while it is on the same commit as the master branch, it will serve as the base branch of a pull request.
-  * ``git push --set-upstream origin x.y``
-* Update `doc/changes.rst`, and change 'NEXT' to the new x.y.0 release number.
-  * Run ``rst2html --halt=2 doc/changes.rst >> /dev/null`` to detect syntax errors before committing. (they will fail make distcheck)
-* Edit `doc/sphinx/whats-new/changes-trunk.rst` and `doc/sphinx/whats-new/upgrading-trunk.rst`
-  * Rename the files to the correct *-x.y.rst names for the new version.
-  * Edit the files changing any `$NEXT_RELEASE` or `CURRENT` references to `x.y` references
-  * Edit doc/sphins/whats-new/index.rst `trunk`, `$NEXT_RELEASE` or `CURRENT` references to `x.y` references
+### Change log
+
+The file `doc/changes.rst` should also be updated to reflect changes since the previous releases. This document may refer to internal changes not necessarily visible to end-users.
+
+### VRT history
+
+We record changes to the VRT API and to some extent other APIs in `include/vrt.h`, it should be updated to reflect changes since the last release.
+
+Regular releases are not supposed to break the VRT API and only additions are expected during this review.
+
+### Bundled VCL (major release only)
+
+Update `etc/devicedetect.vcl` to the upstream [devicedetect](https://github.com/varnishcache/varnish-devicedetect) VCL. Commit this file with an "Updating devicedetect.vcl to upstream" message and push it.
+
+## Release steps
+
+### Branch creation (major release only)
+
+Major releases branch out from trunk to a branch called 'x.y'. At this point all the prep work must be complete. The release itself will be tagged on that branch.
+
+Start from a clean checkout of an up to date master branch:
+
+```
+git push origin master:x.y
+```
+
+This creates a new 'x.y' branch in the repository with the same HEAD as master.
+
+### Release changes
+
+All release changes happen on the 'x.y' branch:
+
+```
+git checkout x.y
+```
+
+Make sure that this branch is up to date before proceeding.
+
+* Edit `doc/changes.rst` to change 'NEXT' to the new x.y.z release number.
+  * Run `rst2html --halt=2 doc/changes.rst >> /dev/null` to detect syntax errors before committing. (they will fail make distcheck)
+* For a major release, edit `changes-trunk.rst` and `upgrading-trunk.rst`
+  * Replace `$NEXT_RELEASE` or `CURRENT` placeholders with `x.y`
+  * Remove remaining mentions of those being work in progress documents
+  * Rename the files, replacing `trunk` with `x.y`
+* For a major release, edit `index.rst`
+  * Replace `trunk`, `$NEXT_RELEASE` or `CURRENT` placeholders with `x.y`
 * Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update `lib/libvarnish/version.c` copyright year
-* Update the "Via:" header in `bin/varnishd/cache/cache_req_fsm.c`
-* Update version of `include/vrt.h` as applicable.
+* For a major release, update the "Via:" header in `bin/varnishd/cache/cache_req_fsm.c`
+* Update version of `include/vrt.h` as applicable
+  * For a major release
+    * Increment `VRT_MAJOR_VERSION`
+    * Reset `VRT_MINOR_VERSION` to zero
+  * For a regular release
+    * Increment `VRT_MINOR_VERSION` if something was added to the VRT API
 * Update the copyright years in the 'varnishd -V' example in `doc/sphinx/index.rst` to match reality
 * Commit these files under a "Prepare for x.y.z" message.
-* Do a complete rebuild and distcheck: ``./autogen.des && make distcheck``
-* Create a pull request for the 7.0 branch
-  * Once the pull request is approved and merged, update your local copy: ``git pull --rebase``
+* Do a complete rebuild and distcheck: `./autogen.des && make distcheck`
+* Create a pull request targeting the 'x.y' branch
+  * Add this checklist to the pull request description:
+    ```
+    Reviewers must check the following items:
+
+    - [ ] Release notes are complete (major release only)
+    - [ ] Release notes no longer target trunk (major release only)
+    - [ ] The change log is populated
+    - [ ] The VRT history in `include/vrt.h` is populated
+    - [ ] The VRT history refers to the next VRT version
+    - [ ] The macro `VRT_MAJOR_VERSION` was updated if applicable
+    - [ ] The macro `VRT_MINOR_VERSION` was updated if applicable
+    - [ ] The new VRT version follows releases guidelines
+    - [ ] The new VRT version matches the one from the VRT history
+    - [ ] Bundled `devicedetect.vcl` was updated (major release only)
+    - [ ] Running `./autogen.des && make distcheck` succeeds
+    - [ ] The Via header was updated (major release only)
+    - [ ] The version in `configure.ac` is correct
+    - [ ] The copyright notice in `configure.ac` covers the current year
+    - [ ] The copyright output in `lib/libvarnish/version.c` covers the current year
+    - [ ] There are no other changes than the ones listed above
+    ```
+* Once the pull request is approved and merged
+  * Update your local copy: `git pull --rebase`
   * The release commit may have a different hash at this point
-* Do a complete rebuild and distcheck, again: ``./autogen.des && make distcheck``
-  * The resulting varnish-x.y.z.tar.gz tarball is the release
+* Do a complete rebuild and distcheck, again: `./autogen.des && make distcheck`
+  * The resulting `varnish-x.y.z.tar.gz` archive is the release
 * Tag the release
-  * ``git tag -a -m "Releasing x.y.z" varnish-x.y.z HEAD``
+  * `git tag -a -m "Releasing x.y.z" varnish-x.y.z HEAD`
+  * `git push origin varnish-x.y.z`
 
-### Adding the x.y.z release to trunk's git history
+### Tracking the release in trunk's history (major release only)
 
-* Create a merge commit with the release changes, bringing all the release changes back into trunk, everything except the version change in configure.ac. This puts the release tag back into the trunk timeline, making it visible for git queries for what releases contain a given commit.
-  * ``git checkout master``
-  * ``git merge --no-ff --no-commit --edit varnish-x.y.z``
-  * Edit configure.ac setting the version back to trunk
-  * ``git commit``
-* Push the master branch and release tag to the repository:
-  * `git push origin master varnish-x.y.z`
+In order for the tag of a major release to exist in the trunk history, we merge the tag back in the master branch. At this point the 'x.y' branch will diverge from trunk. For this we create a merge commit that will not only bring the release changes back to the master branch, but also keep the version to `trunk` on this branch.
+
+This puts the release tag back into the trunk timeline, making it visible for git queries for what releases contain a given commit, and enables other related git usages.
+
+At this point the local branch should be 'x.y':
+* Switch back to the master branch
+  * `git checkout master`
+* Merge the tag, except the version update
+  * `git merge --no-ff --no-commit --edit varnish-x.y.0`
+  * Edit `configure.ac` setting the version back to trunk
+  * `git commit`
+* Push the master branch to the repository:
+  * `git push origin master`
 
 ### Update the homepage
 
