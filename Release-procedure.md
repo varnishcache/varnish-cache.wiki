@@ -160,13 +160,6 @@ The release branch is set to use this branch of pkg-varnish-cache by default.
 
 * In varnish-cache release branch x.y edit and commit `.circleci/config.yml`, changing the `pkg-commit` parameter to `x.y`
 
-The trunk build script's `commit` workflow is removed, and the `nightly` workflow becomes the new `commit` workflow.
-
-* In varnish-cache release branch x.y edit and commit `.circleci/config.yml` the following:
-  * Remove the `commit` workflow entirely
-  * Remove the `triggers` section from the `nightly` workflow
-  * Rename the `nightly` workflow to `commit`
-
 Release package builds are started by triggering a custom workflow using Circle-CI's REST interface. Some additional parameters need to be set for the package build:
 
 * dist-url: URL pointing to the release tarball to use for the package building. Without this, a local distribution tarball is built as part of the workflow.
