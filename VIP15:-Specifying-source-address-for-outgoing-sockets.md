@@ -51,3 +51,5 @@ sub vcl_backend_fetch {
     set bereq.source_address = "auto | CIDR[, CIDR]";
 }
 ```
+
+This implies that we don't generalize a syntax for `-M` or other features in this setup.
