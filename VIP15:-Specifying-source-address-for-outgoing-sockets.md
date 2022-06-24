@@ -20,44 +20,34 @@ A less intrusive way is to special-case it for -M and backend definitions, which
 
 ## Alternate suggestions by Dridi
 
-Instead of the `/` delimiter, which may conflict with CIDR notation on the right hand side or simply violate POLA, I suggest to use the pipe symbol. You can read it as "connect to the destination through this source address":
-
-```
-IP [PORT] ['|' CIDR]
-```
-
-Please note the lack of port on the right hand side, we should probably not mess with ephemeral ports when we establish connections.
-
-
-This could result in the following backend definition:
-
-```vcl
-backend be {
-    .host = "1.2.3.4 80 | 5.6.7.0/24"
-}
-```
-
-What if my destination is dual? We may use a comma delimiter too:
-
-```vcl
-backend dual {
-    .host = "dual.example.com 80 | 5.6.7.0/24, 1234::/120"
-}
-```
-
-We could also consider having up to two IP literals on the left hand side:
-
-```vcl
-backend loopback {
-    .host = "127.0.0.1, ::1";
-}
-```
-
-Not just for source addresses.
-
 Regarding API considerations, I think suckaddr should not be concerned with source addresses, and endpoints where need to track both destinations and sources should have suckaddrs for both. We probably want a separate function for this source address use case:
 
 ```c
 int
 VTCP_connect_from(const struct suckaddr *dest, const struct suckaddr *src, int msec);
+```
+
+For source address usage, we should mimic timeouts and start from a runtime parameter:
+
+`backend_source_address`
+- default value: `auto` (don't bind, leave it to the system)
+- syntax: `CIDR[, CIDR]`
+
+Up to two IP addresses or blocks, one per address family.
+
+We could then override at the backend level:
+
+```vcl
+backend be {
+    .host = "IP";
+    .source_address = "auto | CIDR[, CIDR]";
+}
+```
+
+And finally, override at the task level:
+
+```vcl
+sub vcl_backend_fetch {
+    set bereq.source_address = "auto | CIDR[, CIDR]";
+}
 ```
