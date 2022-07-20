@@ -27,20 +27,22 @@ int
 VTCP_connect_from(const struct suckaddr *dest, const struct suckaddr *src, int msec);
 ```
 
-For source address usage, we should mimic timeouts and start from a runtime parameter:
+For source address usage, we should mimic timeouts and start from runtime parameters:
 
-`backend_source_address`
-- default value: `auto` (don't bind, leave it to the system)
-- syntax: `CIDR[, CIDR]`
+`ipv[46]_source_address`
+- default value: `auto` (don't bind, leave it to the operating system)
+- syntax: `CIDR` aka `IP[/PREFIX]`
+  - this should probably be limited to IP literals (read `AI_NUMERICHOST`)
 
-Up to two IP addresses or blocks, one per address family.
+The CIDR notation would simply be a convenience to zero the bits after the subnet. The actual subnet would be configured at the operating system level anyway.
 
 We could then override at the backend level:
 
 ```vcl
 backend be {
     .host = "IP";
-    .source_address = "auto | CIDR[, CIDR]";
+    .ipv4_source_address = "auto | CIDR";
+    .ipv6_source_address = "auto | CIDR";
 }
 ```
 
@@ -48,8 +50,13 @@ And finally, override at the task level:
 
 ```vcl
 sub vcl_backend_fetch {
-    set bereq.source_address = "auto | CIDR[, CIDR]";
+    set bereq.ipv4_source_address = "auto | CIDR";
+    set bereq.ipv6_source_address = "auto | CIDR";
 }
 ```
 
 This implies that we don't generalize a syntax for `-M` or other features in this setup.
+
+It has no effect on unix-domain sockets.
+
+We need to define the desired effect on connection pooling. The configured source address should probably be part of the pool key, not the effective address bound by the operating system.
