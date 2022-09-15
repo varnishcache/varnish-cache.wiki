@@ -102,7 +102,6 @@ Make sure that this branch is up to date before proceeding.
     - [ ] The new VRT version matches the one from the VRT history
     - [ ] Bundled `devicedetect.vcl` was updated (major release only)
     - [ ] Running `./autogen.des && make distcheck` succeeds
-    - [ ] if ($release < 7.2.0) { The Via header was updated (major release only) }
     - [ ] The version in `configure.ac` is correct
     - [ ] The copyright notice in `configure.ac` covers the current year
     - [ ] The copyright output in `lib/libvarnish/version.c` covers the current year
