@@ -75,7 +75,7 @@ Make sure that this branch is up to date before proceeding.
   * Replace `trunk`, `$NEXT_RELEASE` or `CURRENT` placeholders with `x.y`
 * Update `configure.ac` with the new version number and possibly the Copyright year.
 * Update `lib/libvarnish/version.c` copyright year
-* For a major release, update the "Via:" header in `bin/varnishd/cache/cache_req_fsm.c`
+* ~~For a major release, update the "Via:" header in `bin/varnishd/cache/cache_req_fsm.c`~~ (Not applicable since 7.2.0)
 * Update version of `include/vrt.h` as applicable
   * For a major release
     * Increment `VRT_MAJOR_VERSION`
@@ -101,7 +101,7 @@ Make sure that this branch is up to date before proceeding.
     - [ ] The new VRT version matches the one from the VRT history
     - [ ] Bundled `devicedetect.vcl` was updated (major release only)
     - [ ] Running `./autogen.des && make distcheck` succeeds
-    - [ ] The Via header was updated (major release only)
+    - [ ] if ($release < 7.2.0) { The Via header was updated (major release only) }
     - [ ] The version in `configure.ac` is correct
     - [ ] The copyright notice in `configure.ac` covers the current year
     - [ ] The copyright output in `lib/libvarnish/version.c` covers the current year
