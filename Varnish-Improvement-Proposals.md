@@ -12,8 +12,6 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP3: VCL implemented VMODS]]
 
-[[VIP4: Restrict VMOD function call sites]]
-
 [[VIP6: What does pipe mean in Varnish5?]]
 
 [[VIP7: Least connection director]]
@@ -63,6 +61,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 [[VIP28: designated vmod object methods]]
 
 # Closed VIPs
+
+[[VIP4: Restrict VMOD function call sites]]
 
 VIP5: Remote test-run reporting facility
 
