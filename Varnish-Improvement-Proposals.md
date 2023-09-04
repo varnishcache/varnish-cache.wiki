@@ -54,6 +54,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP32: VSL-API and Unset headers]]
 
+[[VIP33: Socket.* CLI commands]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
