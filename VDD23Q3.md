@@ -132,32 +132,32 @@ After a 47 slides presentation on the current state of timeouts and the proposal
 
 Existing timeout candidates:
 
-- backend_idle_timeout renamed to backend_pool_timeout?
-- between_bytes_timeout renamed to beresp_{idle,read}_timeout
-- cli_timeout renamed to cli_resp_timeout
-- connect_timeout renamed to {bereq,backend}_connect_timeout
-- first_byte_timeout renamed to beresp_start_timeout
-- idle_send_timeout renamed to resp_{idle,write}_timeout
-- pipe_timeout renamed to pipe_idle_timeout
-- send_timeout renamed to resp_{send,deliver,complete,finish}_timeout
-- startup_timeout renamed to cli_startup_timeout
-- timeout_idle renamed to sess_idle_timeout
-- timeout_linger renamed to sess_linger_timeout
+- `backend_idle_timeout` renamed to `backend_pool_timeout`?
+- `between_bytes_timeout` renamed to `beresp_{idle,read}_timeout`
+- `cli_timeout` renamed to `cli_resp_timeout`
+- `connect_timeout` renamed to `{bereq,backend}_connect_timeout`
+- `first_byte_timeout` renamed to `beresp_start_timeout`
+- `idle_send_timeout` renamed to `resp_{idle,write}_timeout`
+- `pipe_timeout` renamed to `pipe_idle_timeout`
+- `send_timeout` renamed to `resp_{send,deliver,complete,finish}_timeout`
+- `startup_timeout` renamed to `cli_startup_timeout`
+- `timeout_idle` renamed to `sess_idle_timeout`
+- `timeout_linger` renamed to `sess_linger_timeout`
 
 Retired timeout candidates:
 
-- timeout_req brought back as sess_req_timeout
+- `timeout_req` brought back as `sess_req_timeout`
 
 New timeout candidates:
 
-- bereq_{send,deliver,complete,finish}_timeout
-- req_{fetch,complete,finish}_timeout
+- `bereq_{send,deliver,complete,finish}_timeout`
+- `req_{fetch,complete,finish}_timeout`
 
 Deadline candidates:
 
-- client_task_deadline
-- backend_task_deadline
-- pipe_task_deadline
+- `client_task_deadline`
+- `backend_task_deadline`
+- `pipe_task_deadline`
 
 No soft consensus reached.
 
@@ -166,109 +166,104 @@ TLS
 
 Mockup from Simon:
 
---->8---
-        vcl 4.1;
+```vcl
+vcl 4.1;
 
-        backend be none;
-        import std;
-        import tls;
+backend be none;
+import std;
+import tls;
 
-        sub vcl_init {
-                tls.load_certificate("${topsrc}/etc/ca/bundle/example.com.pem",
-                        labels="default");
+sub vcl_init {
+        tls.load_certificate("${topsrc}/etc/ca/bundle/example.com.pem",
+                labels="default");
 
-                tls.load_certificate("${topsrc}/etc/ca/bundle/wildcard.example.com.pem");
+        tls.load_certificate("${topsrc}/etc/ca/bundle/wildcard.example.com.pem");
+}
+
+sub vcl_tls_handshake {
+        if (!tls.set_certificate(tls.get_server_name())) {
+
+                # Failed to find server name,
+                # Use the default label
+                if (! tls.set_certificate("default")) {
+                        # Give up, failed to load cert
+                        return(fail);
+                }
         }
 
-        sub vcl_tls_handshake {
-                if (!tls.set_certificate(tls.get_server_name())) {
+        tls.set_alpn("h3");
 
-                        # Failed to find server name,
-                        # Use the default label
-                        if (! tls.set_certificate("default")) {
-                                # Give up, failed to load cert
-                                return(fail);
-                        }
-                }
-
-                tls.set_alpn("h3");
-
-                # change alpn for specific url
-                if(tls.get_server_name() == "h2_example.com"){
-                        tls.set_alpn("h2");
-                }
-
-                return(recv);
+        # change alpn for specific url
+        if(tls.get_server_name() == "h2_example.com"){
+                tls.set_alpn("h2");
         }
----8<---
+
+        return(recv);
+}
+```
 
 Binding connections to domains from TLS certificates?
 
 Add to built-in vcl_recv?
 
+```vcl
 if (req.http.host !~ sess.authority) {
           return (synth(404));
 }
+```
 
-Where sess.authority has a dedicated VCL type for matching (including wildcards).
+Where `sess.authority` has a dedicated VCL type for matching domain names (including wildcards).
 
-We have req.proto, we probably need sess.proto (tcp, unix, quic).
+We have `req.proto`, we probably need `sess.proto` (tcp, unix, quic).
 
 * Implement as Extensions with vmod interface
 * Add vcl "session" method to be called from transports
 
-    import tls from "/var/lib/varnish/vmods/libvmod_dridi_bikeshed.so";
+```vcl
+import tls from "/var/lib/varnish/vmods/libvmod_dridi_bikeshed.so";
 
 
-    sub vcl_init {
-
+sub vcl_init {
     tls.register_handshake_callback(tls_handshake);
-
     tls.register_shutdown_callback(tls_shutdown);
+}
 
-    }
-
-    sub tls_handshake {
-
+sub tls_handshake {
     // see simon's example above
+}
 
-    }
-
-    sub tls_shutdown {
-
+sub tls_shutdown {
     mystats.add(tls.authority());
+}
 
-    }
-
-   sub vcl_recv {
-
+sub vcl_recv {
     // Dridi's example
-
     if (req.http.host !~ tls.authorities()) {
-
-    return (synth(404));
-
+        return (synth(404));
     }
-
-    }
-
-
+}
+```
 
 from SOCKET MGMT https://github.com/varnishcache/varnish-cache/pull/3959
 
--E FOOTLS.so => calls MAC_Register("FOOTLS", ...)
+`-E FOOTLS.so` => calls `MAC_Register("FOOTLS", ...)`
 
+```
 varnishd -a "public_https=:443,UDP FOOTLS options..."
 
 socket.add  -p FOOTLS public_https :443 UDP options...
+```
 
+From the pull request discussion:
 
+```
 socket.open [name]
 socket.close [-g grace] [name]
 socket.list
 socket.add [-c] [-p proto [-o proto_option ...]] [-a FOOTLS [-o acceptor_option ...]] name endpoint [endpoint_options...]
 socket.mod [-p proto [-o proto_option ...]] [-a acceptor [-o acceptor_option ...]] name endpoint [endpoint_options...]
 socket.discard name
+```
 
 VTEST/TLS
 =========
@@ -288,18 +283,21 @@ SESSION STATE MACHINE
   would look like
 * would at least need some mock up
 
-
-
-
 BUGWASH
 =======
 
 * https://github.com/varnishcache/varnish-cache/issues/3246 we'd like to get this into the next release and then either make it LTS or play safe and make 7.4.1
 
+Syntax?
+
+```vcl
 set beresp.http = obj_stale.http; # replace
 set beresp.http |= obj_stale.http; # merge
-set beresp.http CCCIV obj_stale.http;
+```
 
+Usage?
+
+```vcl
 sub vcl_backend_refresh {
     if (special) {
         set beresp.http |= obj_stale.http;
@@ -315,10 +313,15 @@ sub vcl_backend_refresh {
     set beresp.status = 200;
     return (beresp);
 }
+```
 
+Transitions?
+
+```vcl
 return (merge, stale, beresp|done, fail, abandon, error, retry);
-
+# or
 return (merge, obj, beresp, done);
+```
 
 CONSENSUS:
     
