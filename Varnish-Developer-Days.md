@@ -8,3 +8,4 @@ VDD minutes:
 - [[VDD19Q3]]
 - [[VDD22Q2]]
 - [[VDD23Q1]]
+- [[VDD23Q3]]
