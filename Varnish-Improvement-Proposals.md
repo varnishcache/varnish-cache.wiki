@@ -42,8 +42,6 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP 25: Inconsistent responses when VFP fails during streaming]]
 
-[[VIP 26: limit private prefetch]]
-
 [[VIP 27: Move some VCL variables to the catflap facility]]
 
 [[VIP29: VCL labels and backend.list ( r option etc.)]]
@@ -77,6 +75,8 @@ VIP10: Differentiate out "out of workspace" errors
 [[VIP 17: Enable Unix domain sockets for listen and backend addresses]]
 
 [[VIP 19: Declare ENUM types in VCC for VMODs]]
+
+[[VIP 26: limit private prefetch]]
 
 # VIP page structure
 
