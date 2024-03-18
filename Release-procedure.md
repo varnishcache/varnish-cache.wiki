@@ -128,6 +128,7 @@ At this point the local branch should be 'x.y':
 * Merge the tag, except the version update
   * `git merge --no-ff --no-commit --edit varnish-x.y.0`
   * Edit `configure.ac` setting the version back to trunk
+  * `git add configure.ac`
   * `git commit`
 * Push the master branch to the repository:
   * `git push origin master`
