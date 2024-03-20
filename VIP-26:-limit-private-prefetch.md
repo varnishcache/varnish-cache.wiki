@@ -3,6 +3,8 @@
 * Add means to limit the amount of data prefetched for private objects
 * Limit the Transient storage in size by default
 
+This change was implemented in https://github.com/varnishcache/varnish-cache/pull/3572 with a different parameter name and VCL variable.
+
 # Why
 
 While HTTP/1 pipe mode uses a fixed buffer to relay the backend response, for private objects via pass/hfm/hfp, all backend response data is prefetched as quickly as possible from the backend.
