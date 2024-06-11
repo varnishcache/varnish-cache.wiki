@@ -54,6 +54,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP33: Socket.* CLI commands]]
 
+[[VIP34: Conservative map usage in shared memory]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
