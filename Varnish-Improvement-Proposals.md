@@ -56,6 +56,8 @@ As that discussions gels out, phk@ will decide if a a VIP page should be created
 
 [[VIP34: Conservative map usage in shared memory]]
 
+[[VIP35: Retire libvgz]]
+
 # On Hold VIPs
 
 [[VIP 18: RST specification for code generation]]
