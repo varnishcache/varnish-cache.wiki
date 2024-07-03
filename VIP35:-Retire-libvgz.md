@@ -22,6 +22,8 @@ Our patch to zlib has already been submitted and rejected a long time ago, so ke
 - https://github.com/intel/zlib
 - https://aws.amazon.com/blogs/opensource/improving-zlib-cloudflare-and-comparing-performance-with-other-zlib-forks/
 
+Note: just after the submission of this VIP, Mark Adler added the missing piece of the puzzle for our use case, so we should be able to eventually transition to a regular zlib and retire libvgz.
+
 # How
 
 We can keep zlib for decompression and only change the `testGunzip` operation to work on deflate block boundaries (`Z_BLOCK` flag). For compression, we can rely on libslz (https://github.com/wtarreau/libslz) and collect all three bit offsets, at the expense of emitting an empty block if we already are at a block boundary at the end of the compression. The purpose of libslz is to offer a fast deflate compression with a constant memory footprint, which better fits Varnish's worker model than zlib. It relies solely on static huffman trees, at the expense of the compression ratio.
