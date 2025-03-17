@@ -33,7 +33,7 @@ The file `doc/changes.rst` should also be updated to reflect changes since the p
 
 ### VRT history
 
-We record changes to the VRT API and to some extent other APIs in `include/vrt.h`, it should be updated to reflect changes since the last release.
+We record changes to the VRT API and to some extent other APIs in `include/vrt.h`, it should be updated to reflect changes since the last release. The file `include/vrt_obj.h` is generated at build time and requires a manual comparison of the header from the previous release and the one being prepared. Changes in `include/vrt_obj.h` shall be added to the VRT history in `include/vrt.h`.
 
 Regular releases are not supposed to break the VRT API and only additions are expected during this review.
 
@@ -95,6 +95,7 @@ Make sure that this branch is up to date before proceeding.
     - [ ] Release notes no longer target trunk (major release only)
     - [ ] The change log is populated
     - [ ] The VRT history in `include/vrt.h` is populated
+    - [ ] The VRT history includes changes from `include/vrt_obj.h`
     - [ ] The VRT history refers to the next VRT version
     - [ ] The macro `VRT_MAJOR_VERSION` was updated if applicable
     - [ ] The macro `VRT_MINOR_VERSION` was updated if applicable
