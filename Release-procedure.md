@@ -82,7 +82,7 @@ Make sure that this branch is up to date before proceeding.
     * Reset `VRT_MINOR_VERSION` to zero
   * For a regular release
     * Increment `VRT_MINOR_VERSION` if something was added to the VRT API
-* If `VRT_MAJOR_VERSION` was updated, edit `bin/varnishtest/tests/m00003.vtc` to reflect the new major version.
+* If `VRT_MAJOR_VERSION` was updated, edit `bin/varnishtest/tests/m00003.vtc` and `bin/varnishtest/tests/m00055.vtc` to reflect the new major version.
 * Update the copyright years in the 'varnishd -V' example in `doc/sphinx/index.rst` to match reality
 * Commit these files under a "Prepare for x.y.z" message.
 * Do a complete rebuild and distcheck: `./autogen.des && make distcheck`
