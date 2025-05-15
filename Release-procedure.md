@@ -86,6 +86,7 @@ Make sure that this branch is up to date before proceeding.
 * Update the copyright years in the 'varnishd -V' example in `doc/sphinx/index.rst` to match reality
 * Commit these files under a "Prepare for x.y.z" message.
 * Do a complete rebuild and distcheck: `./autogen.des && make distcheck`
+* If `VRT_MAJOR_VERSION` is not incremented, then make sure that old built VMODs using `$ABI vrt` are successfully loaded into the new version without the need for a rebuild.
 * Create a pull request targeting the 'x.y' branch
   * Add this checklist to the pull request description:
     ```
